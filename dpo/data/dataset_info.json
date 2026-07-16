@@ -1,0 +1,24 @@
+{
+  "code_dpo_train": {
+    "file_name": "code_dpo_train.json",
+    "ranking": true,
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  },
+  "code_dpo_test": {
+    "file_name": "code_dpo_test.json"
+  },
+  "code_kto_train": {
+    "file_name": "code_kto_train.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output",
+      "kto_tag": "label"
+    }
+  }
+}

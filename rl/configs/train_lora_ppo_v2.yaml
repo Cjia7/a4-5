@@ -1,0 +1,40 @@
+### model
+model_path: ./sft/outputs_cgh/qwen15_sft_with_signature
+
+### method
+stage: ppo
+reward_url: http://127.0.0.1:8765/v1/reward
+# v2: stronger KL, fewer PPO epochs, lower rollout temperature
+ppo_epochs: 2
+kl_coef: 0.10
+cliprange: 0.2
+vf_coef: 0.1
+
+### dataset
+data_path: ./rl/data/code_rl_train.json
+cutoff_len: 1024
+
+### output
+output_dir: ./rl/outputs/train_lora_ppo_v2
+logging_steps: 10
+save_steps: 50
+save_total_limit: null
+
+### train
+batch_size: 1
+learning_rate: 3.0e-6
+num_train_epochs: 3.0
+max_steps: 0
+seed: 42
+
+### generate
+do_sample: true
+temperature: 0.2
+top_p: 0.95
+max_new_tokens: 512
+
+### lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target: q_proj,v_proj

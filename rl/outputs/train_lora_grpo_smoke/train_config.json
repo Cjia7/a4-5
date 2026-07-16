@@ -1,0 +1,12 @@
+{
+  "algorithm": "grpo",
+  "model_path": "sft/outputs_cgh/qwen15_sft_with_signature",
+  "data_path": "/root/siton-tmp/assignment_A/rl/data/code_rl_train.json",
+  "max_steps": 2,
+  "batch_size": 1,
+  "num_generations": 2,
+  "grpo_epochs": 2,
+  "learning_rate": 1e-05,
+  "kl_coef": 0.04,
+  "num_prompts": 163
+}

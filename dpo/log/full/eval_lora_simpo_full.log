@@ -1,0 +1,640 @@
+============================================================
+2026-07-13 16:28:50 MBPP Eval — SimPO All Checkpoints
+  train dir  : dpo/outputs/train_lora_simpo_full
+  eval root  : dpo/outputs/eval_lora_simpo_full
+  checkpoints: 9 (latest step 3348 -> final)
+  skip done  : 1  force: 0
+============================================================
+
+>>> Evaluating checkpoint_400
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-400
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_400
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 100/290 [00:00<00:00, 979.10it/s]Loading weights:  68%|██████▊   | 198/290 [00:00<00:00, 629.03it/s]Loading weights:  92%|█████████▏| 268/290 [00:00<00:00, 632.47it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 695.99it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-400
+[load_model] LoRA adapter attached in 1.5s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-400",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_400/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.12840466926070038,
+  "syntax_pass_rate": 0.8599221789883269,
+  "avg_test_pass_rate": 0.15206185567010308,
+  "passed_tasks": 33,
+  "total_tests": 776,
+  "passed_tests": 118,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_400/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_400/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_400/mbpp_cases.jsonl
+
+>>> Evaluating checkpoint_800
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-800
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_800
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 130/290 [00:00<00:00, 926.05it/s]Loading weights:  77%|███████▋  | 223/290 [00:00<00:00, 891.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 832.43it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-800
+[load_model] LoRA adapter attached in 1.4s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-800",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_800/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.08171206225680934,
+  "syntax_pass_rate": 0.8443579766536965,
+  "avg_test_pass_rate": 0.10824742268041238,
+  "passed_tasks": 21,
+  "total_tests": 776,
+  "passed_tests": 84,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_800/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_800/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_800/mbpp_cases.jsonl
+
+>>> Evaluating checkpoint_1200
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-1200
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_1200
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 107/290 [00:00<00:00, 1069.79it/s]Loading weights:  74%|███████▍  | 214/290 [00:00<00:00, 731.07it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 754.76it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-1200
+[load_model] LoRA adapter attached in 1.4s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-1200",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_1200/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.027237354085603113,
+  "syntax_pass_rate": 0.5797665369649806,
+  "avg_test_pass_rate": 0.03350515463917526,
+  "passed_tasks": 7,
+  "total_tests": 776,
+  "passed_tests": 26,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_1200/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_1200/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_1200/mbpp_cases.jsonl
+
+>>> Evaluating checkpoint_1600
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-1600
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_1600
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 130/290 [00:00<00:00, 1295.93it/s]Loading weights:  90%|████████▉ | 260/290 [00:00<00:00, 643.50it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 745.46it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-1600
+[load_model] LoRA adapter attached in 1.4s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-1600",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_1600/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.0,
+  "syntax_pass_rate": 0.10116731517509728,
+  "avg_test_pass_rate": 0.0,
+  "passed_tasks": 0,
+  "total_tests": 776,
+  "passed_tests": 0,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_1600/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_1600/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_1600/mbpp_cases.jsonl
+
+>>> Evaluating checkpoint_2000
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-2000
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_2000
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  51%|█████     | 147/290 [00:00<00:00, 1098.35it/s]Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 1008.36it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1080.46it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-2000
+[load_model] LoRA adapter attached in 1.4s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-2000",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_2000/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.0,
+  "syntax_pass_rate": 0.0038910505836575876,
+  "avg_test_pass_rate": 0.0,
+  "passed_tasks": 0,
+  "total_tests": 776,
+  "passed_tests": 0,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_2000/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_2000/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_2000/mbpp_cases.jsonl
+
+>>> Evaluating checkpoint_2400
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-2400
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_2400
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 71/290 [00:00<00:00, 705.70it/s]Loading weights:  49%|████▉     | 142/290 [00:00<00:00, 691.81it/s]Loading weights:  75%|███████▌  | 218/290 [00:00<00:00, 717.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 716.58it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-2400
+[load_model] LoRA adapter attached in 1.4s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-2400",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_2400/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.0,
+  "syntax_pass_rate": 0.0,
+  "avg_test_pass_rate": 0.0,
+  "passed_tasks": 0,
+  "total_tests": 776,
+  "passed_tests": 0,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_2400/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_2400/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_2400/mbpp_cases.jsonl
+
+>>> Evaluating checkpoint_2800
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-2800
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_2800
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 101/290 [00:00<00:00, 1008.83it/s]Loading weights:  70%|██████▉   | 202/290 [00:00<00:00, 916.56it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 753.05it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-2800
+[load_model] LoRA adapter attached in 1.4s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-2800",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_2800/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.0,
+  "syntax_pass_rate": 0.007782101167315175,
+  "avg_test_pass_rate": 0.0,
+  "passed_tasks": 0,
+  "total_tests": 776,
+  "passed_tests": 0,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_2800/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_2800/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_2800/mbpp_cases.jsonl
+
+>>> Evaluating checkpoint_3200
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-3200
+    output: dpo/outputs/eval_lora_simpo_full/checkpoint_3200
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 136/290 [00:00<00:00, 911.18it/s]Loading weights:  79%|███████▊  | 228/290 [00:00<00:00, 873.63it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 806.90it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-3200
+[load_model] LoRA adapter attached in 1.4s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-3200",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/checkpoint_3200/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.0,
+  "syntax_pass_rate": 0.007782101167315175,
+  "avg_test_pass_rate": 0.0,
+  "passed_tasks": 0,
+  "total_tests": 776,
+  "passed_tests": 0,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/checkpoint_3200/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/checkpoint_3200/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/checkpoint_3200/mbpp_cases.jsonl
+
+>>> Evaluating final
+    model : dpo/outputs/train_lora_simpo_full/checkpoint-3348
+    output: dpo/outputs/eval_lora_simpo_full/final
+[load_model] Loading base model from: /root/siton-tmp/assignment_A/sft/outputs_cgh/qwen15_sft_with_signature
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 133/290 [00:00<00:00, 812.23it/s]Loading weights:  74%|███████▍  | 215/290 [00:00<00:00, 807.22it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 781.12it/s]
+[load_model] Merging LoRA adapter from: /root/siton-tmp/assignment_A/dpo/outputs/train_lora_simpo_full/checkpoint-3348
+[load_model] LoRA adapter attached in 1.3s
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-3348",
+  "predictions": "dpo/outputs/eval_lora_simpo_full/final/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.0,
+  "syntax_pass_rate": 0.011673151750972763,
+  "avg_test_pass_rate": 0.0,
+  "passed_tasks": 0,
+  "total_tests": 776,
+  "passed_tests": 0,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_lora_simpo_full/final/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_lora_simpo_full/final/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_lora_simpo_full/final/mbpp_cases.jsonl
+
+============================================================
+ Summary (9 run, 0 skipped, 0 failed)
+  eval log : /root/siton-tmp/assignment_A/dpo/log/eval_lora_simpo_full.log
+  gpu log  : /root/siton-tmp/assignment_A/dpo/gpu/eval_lora_simpo_full.csv
+============================================================
+checkpoint           pass@1   syntax  avg_test   passed  status
+----------------------------------------------------------------------
+checkpoint_400      12.84%  85.99%   15.21%   33/257  ok
+checkpoint_800       8.17%  84.44%   10.82%   21/257  ok
+checkpoint_1200      2.72%  57.98%    3.35%    7/257  ok
+checkpoint_1600      0.00%  10.12%    0.00%    0/257  ok
+checkpoint_2000      0.00%   0.39%    0.00%    0/257  ok
+checkpoint_2400      0.00%   0.00%    0.00%    0/257  ok
+checkpoint_2800      0.00%   0.78%    0.00%    0/257  ok
+checkpoint_3200      0.00%   0.78%    0.00%    0/257  ok
+final                0.00%   1.17%    0.00%    0/257  ok
+----------------------------------------------------------------------
+Best pass@1: checkpoint_400 = 12.84%
+
+Full summary: dpo/outputs/eval_lora_simpo_full/all_checkpoints_summary.jsonl

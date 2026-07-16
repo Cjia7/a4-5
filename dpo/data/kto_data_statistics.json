@@ -1,0 +1,11 @@
+{
+  "source": "dpo/data/code_dpo_train.json",
+  "dpo_rows_input": 8924,
+  "dpo_rows_skipped": 0,
+  "kto_rows_output": 14901,
+  "kto_desirable_rows": 5989,
+  "kto_undesirable_rows": 8912,
+  "dedup_removed_rows": 2947,
+  "expansion_ratio": 1.6698,
+  "avg_output_len": 1477.79
+}

@@ -1,0 +1,53 @@
+### model
+model_name_or_path: ./sft/outputs_cgh/qwen15_sft_with_signature   
+trust_remote_code: true
+
+### method
+stage: kto         
+do_train: true
+finetuning_type: lora
+pref_beta: 0.1
+# 可选：正负样本权重（数据不平衡时调整）
+# kto_chosen_weight: 1.0
+# kto_rejected_weight: 1.0
+
+### dataset
+dataset_dir: ./dpo/data
+dataset: code_kto_train    # 指向 KTO 数据集
+template: qwen
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 2
+
+### output
+output_dir: ./dpo/outputs/train_lora_kto
+logging_steps: 5
+save_steps: 200
+save_total_limit: 2
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-6
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+gradient_checkpointing: true
+fp16: true
+bf16: false
+
+### lora
+lora_target: q_proj,v_proj
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+create_new_adapter: true
+
+### quantization
+quantization_bit: 4
+quantization_method: bnb

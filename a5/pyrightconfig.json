@@ -1,0 +1,4 @@
+{
+  "extraPaths": ["../dpo/scripts"],
+  "reportMissingImports": true
+}

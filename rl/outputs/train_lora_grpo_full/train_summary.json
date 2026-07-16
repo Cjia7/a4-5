@@ -1,0 +1,7 @@
+{
+  "algorithm": "grpo",
+  "steps": 1630,
+  "elapsed_sec": 15244.51,
+  "avg_reward": 0.3643,
+  "output_dir": "rl/outputs/train_lora_grpo_full"
+}

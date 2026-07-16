@@ -1,0 +1,9 @@
+{
+  "code_rl_train": {
+    "file_name": "code_rl_train.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input"
+    }
+  }
+}

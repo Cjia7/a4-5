@@ -1,0 +1,60 @@
+{
+  "method": "reflexion",
+  "num_tasks": 257,
+  "max_retries": 2,
+  "num_generations": 1211,
+  "generation": {
+    "num_generations": 1211,
+    "input_tokens": 509923,
+    "output_tokens": 202764,
+    "total_tokens": 712687,
+    "avg_input_tokens_per_task": 1984.136186770428,
+    "avg_output_tokens_per_task": 788.964980544747,
+    "avg_total_tokens_per_task": 2773.101167315175
+  },
+  "per_task_avg_generation": {
+    "num_generations": 4.712062256809339,
+    "input_tokens": 1984.136186770428,
+    "output_tokens": 788.964980544747,
+    "total_tokens": 2773.101167315175,
+    "avg_input_tokens_per_task": 1984.136186770428,
+    "avg_output_tokens_per_task": 788.964980544747,
+    "avg_total_tokens_per_task": 2773.101167315175
+  },
+  "by_phase": {
+    "initial": {
+      "count": 257,
+      "input_tokens": 38279,
+      "output_tokens": 34526,
+      "total_tokens": 72805,
+      "seconds": 548.3154000000003
+    },
+    "reflection": {
+      "count": 477,
+      "input_tokens": 233358,
+      "output_tokens": 74067,
+      "total_tokens": 307425,
+      "seconds": 1227.2246000000005
+    },
+    "retry": {
+      "count": 477,
+      "input_tokens": 238286,
+      "output_tokens": 94171,
+      "total_tokens": 332457,
+      "seconds": 2055.575699999999
+    }
+  },
+  "final_answer": {
+    "num_generations": 257,
+    "input_tokens": 127599,
+    "output_tokens": 51979,
+    "total_tokens": 179578,
+    "avg_input_tokens_per_task": 496.4941634241245,
+    "avg_output_tokens_per_task": 202.25291828793775,
+    "avg_total_tokens_per_task": 698.7470817120623
+  },
+  "greedy": null,
+  "reflexion_over_greedy_total_ratio": null,
+  "estimated_cost_usd": null,
+  "note": "Reflexion counts every LLM call: initial code, optional reflection, and each retry. Reflection phase tokens are included in generation totals."
+}

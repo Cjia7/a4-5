@@ -1,0 +1,1097 @@
+============================================================
+2026-07-14 00:58:13 Eval+Prune (batch) — train_full_dpo_full
+2026-07-14 00:58:13 Eval+Prune (batch) — train_full_dpo_full
+2026-07-14 00:58:13   train dir : dpo/outputs/train_full_dpo_full
+2026-07-14 00:58:13   train dir : dpo/outputs/train_full_dpo_full
+2026-07-14 00:58:13   eval root : dpo/outputs/eval_full_dpo_full
+2026-07-14 00:58:13   eval root : dpo/outputs/eval_full_dpo_full
+2026-07-14 00:58:13   metric    : pass_at_1
+2026-07-14 00:58:13   metric    : pass_at_1
+2026-07-14 00:58:13   eval log  : /root/siton-tmp/assignment_A/dpo/log/full/eval_prune_train_full_dpo_full.log
+2026-07-14 00:58:13   eval log  : /root/siton-tmp/assignment_A/dpo/log/full/eval_prune_train_full_dpo_full.log
+2026-07-14 00:58:13   gpu log   : /root/siton-tmp/assignment_A/dpo/gpu/full/eval_prune_train_full_dpo_full.csv
+2026-07-14 00:58:13   gpu log   : /root/siton-tmp/assignment_A/dpo/gpu/full/eval_prune_train_full_dpo_full.csv
+============================================================
+2026-07-14 00:58:13 Batch eval+prune: 9 checkpoint(s)
+2026-07-14 00:58:13 >>> Evaluating checkpoint_400 (dpo/outputs/train_full_dpo_full/checkpoint-400)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/290 [00:00<00:04, 59.20it/s]Loading weights:  13%|█▎        | 37/290 [00:00<00:03, 77.12it/s]Loading weights:  16%|█▌        | 47/290 [00:00<00:03, 65.53it/s]Loading weights:  19%|█▉        | 56/290 [00:00<00:04, 58.09it/s]Loading weights:  22%|██▏       | 64/290 [00:01<00:03, 62.68it/s]Loading weights:  24%|██▍       | 71/290 [00:01<00:04, 52.29it/s]Loading weights:  27%|██▋       | 77/290 [00:01<00:03, 53.92it/s]Loading weights:  30%|██▉       | 86/290 [00:01<00:03, 62.33it/s]Loading weights:  32%|███▏      | 93/290 [00:01<00:03, 51.41it/s]Loading weights:  34%|███▍      | 100/290 [00:01<00:03, 55.44it/s]Loading weights:  42%|████▏     | 123/290 [00:01<00:02, 78.03it/s]Loading weights:  46%|████▌     | 133/290 [00:02<00:02, 68.60it/s]Loading weights:  48%|████▊     | 140/290 [00:02<00:02, 68.46it/s]Loading weights:  57%|█████▋    | 166/290 [00:02<00:01, 108.45it/s]Loading weights:  61%|██████▏   | 178/290 [00:02<00:01, 92.48it/s] Loading weights:  65%|██████▌   | 189/290 [00:03<00:01, 50.79it/s]Loading weights:  68%|██████▊   | 197/290 [00:03<00:01, 47.86it/s]Loading weights:  72%|███████▏  | 208/290 [00:03<00:02, 39.87it/s]Loading weights:  74%|███████▍  | 214/290 [00:03<00:01, 42.05it/s]Loading weights:  76%|███████▌  | 220/290 [00:03<00:01, 39.21it/s]Loading weights:  83%|████████▎ | 240/290 [00:04<00:00, 56.32it/s]Loading weights:  87%|████████▋ | 252/290 [00:04<00:00, 57.37it/s]Loading weights:  89%|████████▉ | 259/290 [00:04<00:00, 49.72it/s]Loading weights: 100%|██████████| 290/290 [00:04<00:00, 62.89it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Traceback (most recent call last):
+  File "/root/siton-tmp/assignment_A/dpo/scripts/mbpp_eval_dpo.py", line 526, in <module>
+    main()
+  File "/root/siton-tmp/assignment_A/dpo/scripts/mbpp_eval_dpo.py", line 473, in main
+    generations = generate_completions(
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/siton-tmp/assignment_A/dpo/scripts/mbpp_eval_dpo.py", line 267, in generate_completions
+    output_ids = model.generate(
+                 ^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/generation/utils.py", line 2543, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/generation/utils.py", line 2750, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/utils/generic.py", line 887, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 462, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/utils/generic.py", line 963, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 399, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 307, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 47, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+============================================================
+2026-07-14 00:58:55 Eval+Prune (batch) — train_full_dpo_full
+2026-07-14 00:58:55 Eval+Prune (batch) — train_full_dpo_full
+2026-07-14 00:58:55   train dir : dpo/outputs/train_full_dpo_full
+2026-07-14 00:58:55   train dir : dpo/outputs/train_full_dpo_full
+2026-07-14 00:58:55   eval root : dpo/outputs/eval_full_dpo_full
+2026-07-14 00:58:55   eval root : dpo/outputs/eval_full_dpo_full
+2026-07-14 00:58:55   metric    : pass_at_1
+2026-07-14 00:58:55   metric    : pass_at_1
+2026-07-14 00:58:55   eval log  : /root/siton-tmp/assignment_A/dpo/log/full/eval_prune_train_full_dpo_full.log
+2026-07-14 00:58:55   eval log  : /root/siton-tmp/assignment_A/dpo/log/full/eval_prune_train_full_dpo_full.log
+2026-07-14 00:58:55   gpu log   : /root/siton-tmp/assignment_A/dpo/gpu/full/eval_prune_train_full_dpo_full.csv
+2026-07-14 00:58:55   gpu log   : /root/siton-tmp/assignment_A/dpo/gpu/full/eval_prune_train_full_dpo_full.csv
+============================================================
+2026-07-14 00:58:55 Batch eval+prune: 9 checkpoint(s)
+2026-07-14 00:58:55 >>> Evaluating checkpoint_400 (dpo/outputs/train_full_dpo_full/checkpoint-400)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|███       | 87/290 [00:00<00:00, 867.27it/s]Loading weights:  60%|██████    | 174/290 [00:00<00:00, 860.54it/s]Loading weights:  90%|█████████ | 261/290 [00:00<00:00, 829.89it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 904.64it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-400",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_400/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.03501945525291829,
+  "syntax_pass_rate": 0.7937743190661478,
+  "avg_test_pass_rate": 0.04381443298969072,
+  "passed_tasks": 9,
+  "total_tests": 776,
+  "passed_tests": 34,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_400/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_400/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_400/mbpp_cases.jsonl
+2026-07-14 01:08:40 checkpoint_400 pass_at_1=0.03501945525291829
+2026-07-14 01:08:40 New best: checkpoint_400 (pass_at_1=0.03501945525291829)
+2026-07-14 01:08:40 >>> Evaluating checkpoint_800 (dpo/outputs/train_full_dpo_full/checkpoint-800)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  10%|█         | 29/290 [00:00<00:01, 158.52it/s]Loading weights:  16%|█▌        | 45/290 [00:01<00:06, 35.52it/s] Loading weights:  22%|██▏       | 64/290 [00:01<00:04, 54.40it/s]Loading weights:  27%|██▋       | 77/290 [00:01<00:04, 50.47it/s]Loading weights:  32%|███▏      | 92/290 [00:01<00:03, 50.49it/s]Loading weights:  36%|███▌      | 104/290 [00:01<00:03, 52.60it/s]Loading weights:  41%|████      | 119/290 [00:02<00:02, 66.31it/s]Loading weights:  44%|████▍     | 129/290 [00:02<00:04, 38.66it/s]Loading weights:  49%|████▉     | 143/290 [00:02<00:02, 50.39it/s]Loading weights:  53%|█████▎    | 155/290 [00:02<00:02, 53.28it/s]Loading weights:  58%|█████▊    | 169/290 [00:03<00:03, 34.90it/s]Loading weights:  62%|██████▏   | 179/290 [00:03<00:02, 37.52it/s]Loading weights:  66%|██████▌   | 190/290 [00:03<00:02, 45.83it/s]Loading weights:  71%|███████   | 205/290 [00:04<00:01, 42.73it/s]Loading weights:  75%|███████▍  | 217/290 [00:04<00:01, 52.40it/s]Loading weights:  84%|████████▍ | 244/290 [00:04<00:00, 85.42it/s]Loading weights:  89%|████████▉ | 258/290 [00:04<00:00, 80.40it/s]Loading weights:  93%|█████████▎| 270/290 [00:05<00:00, 63.84it/s]Loading weights: 100%|██████████| 290/290 [00:05<00:00, 55.91it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-800",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_800/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.01556420233463035,
+  "syntax_pass_rate": 0.7976653696498055,
+  "avg_test_pass_rate": 0.027061855670103094,
+  "passed_tasks": 4,
+  "total_tests": 776,
+  "passed_tests": 21,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_800/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_800/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_800/mbpp_cases.jsonl
+2026-07-14 01:18:16 checkpoint_800 pass_at_1=0.01556420233463035
+2026-07-14 01:18:16 Removing worse checkpoint: dpo/outputs/train_full_dpo_full/checkpoint-800 (pass_at_1=0.01556420233463035 <= 0.03501945525291829)
+2026-07-14 01:18:16 >>> Evaluating checkpoint_1200 (dpo/outputs/train_full_dpo_full/checkpoint-1200)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  10%|▉         | 28/290 [00:00<00:02, 104.59it/s]Loading weights:  13%|█▎        | 39/290 [00:00<00:02, 104.38it/s]Loading weights:  18%|█▊        | 52/290 [00:00<00:02, 86.45it/s] Loading weights:  24%|██▍       | 69/290 [00:00<00:02, 84.95it/s]Loading weights:  29%|██▊       | 83/290 [00:01<00:03, 67.53it/s]Loading weights:  31%|███▏      | 91/290 [00:01<00:03, 58.77it/s]Loading weights:  36%|███▌      | 105/290 [00:01<00:02, 61.69it/s]Loading weights:  42%|████▏     | 121/290 [00:02<00:04, 42.17it/s]Loading weights:  44%|████▍     | 129/290 [00:02<00:03, 41.50it/s]Loading weights:  48%|████▊     | 140/290 [00:02<00:03, 44.87it/s]Loading weights:  51%|█████     | 148/290 [00:02<00:02, 49.90it/s]Loading weights:  53%|█████▎    | 155/290 [00:02<00:02, 53.06it/s]Loading weights:  56%|█████▌    | 162/290 [00:02<00:02, 56.22it/s]Loading weights:  62%|██████▏   | 179/290 [00:02<00:01, 67.02it/s]Loading weights:  64%|██████▍   | 187/290 [00:03<00:01, 68.90it/s]Loading weights:  67%|██████▋   | 195/290 [00:03<00:01, 70.99it/s]Loading weights:  70%|███████   | 203/290 [00:03<00:01, 70.89it/s]Loading weights:  73%|███████▎  | 211/290 [00:03<00:01, 60.93it/s]Loading weights:  81%|████████▏ | 236/290 [00:03<00:00, 104.22it/s]Loading weights:  89%|████████▊ | 257/290 [00:03<00:00, 103.75it/s]Loading weights:  93%|█████████▎| 269/290 [00:04<00:00, 75.17it/s] Loading weights:  96%|█████████▌| 279/290 [00:04<00:00, 67.52it/s]Loading weights: 100%|██████████| 290/290 [00:04<00:00, 67.88it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-1200",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_1200/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.019455252918287938,
+  "syntax_pass_rate": 0.754863813229572,
+  "avg_test_pass_rate": 0.024484536082474227,
+  "passed_tasks": 5,
+  "total_tests": 776,
+  "passed_tests": 19,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_1200/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_1200/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_1200/mbpp_cases.jsonl
+2026-07-14 01:27:52 checkpoint_1200 pass_at_1=0.019455252918287938
+2026-07-14 01:27:52 Removing worse checkpoint: dpo/outputs/train_full_dpo_full/checkpoint-1200 (pass_at_1=0.019455252918287938 <= 0.03501945525291829)
+2026-07-14 01:27:52 >>> Evaluating checkpoint_1600 (dpo/outputs/train_full_dpo_full/checkpoint-1600)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   9%|▊         | 25/290 [00:00<00:04, 55.66it/s]Loading weights:  12%|█▏        | 35/290 [00:00<00:03, 65.70it/s]Loading weights:  16%|█▌        | 45/290 [00:00<00:04, 59.96it/s]Loading weights:  18%|█▊        | 52/290 [00:00<00:03, 61.74it/s]Loading weights:  22%|██▏       | 65/290 [00:01<00:03, 63.25it/s]Loading weights:  25%|██▍       | 72/290 [00:01<00:04, 44.35it/s]Loading weights:  28%|██▊       | 81/290 [00:01<00:04, 45.13it/s]Loading weights:  31%|███       | 89/290 [00:01<00:04, 43.77it/s]Loading weights:  34%|███▍      | 99/290 [00:02<00:06, 31.31it/s]Loading weights:  41%|████      | 119/290 [00:02<00:03, 47.01it/s]Loading weights:  44%|████▍     | 129/290 [00:02<00:02, 54.11it/s]Loading weights:  49%|████▊     | 141/290 [00:02<00:02, 56.16it/s]Loading weights:  51%|█████▏    | 149/290 [00:02<00:02, 51.25it/s]Loading weights:  58%|█████▊    | 167/290 [00:03<00:01, 63.09it/s]Loading weights:  60%|██████    | 174/290 [00:03<00:02, 47.39it/s]Loading weights:  69%|██████▉   | 200/290 [00:03<00:01, 80.06it/s]Loading weights:  73%|███████▎  | 212/290 [00:03<00:01, 73.99it/s]Loading weights:  77%|███████▋  | 222/290 [00:03<00:01, 67.33it/s]Loading weights:  80%|███████▉  | 231/290 [00:04<00:00, 60.01it/s]Loading weights:  83%|████████▎ | 241/290 [00:04<00:00, 66.99it/s]Loading weights:  87%|████████▋ | 253/290 [00:04<00:00, 65.05it/s]Loading weights:  92%|█████████▏| 268/290 [00:04<00:00, 68.52it/s]Loading weights:  95%|█████████▌| 276/290 [00:05<00:00, 45.15it/s]Loading weights: 100%|██████████| 290/290 [00:05<00:00, 57.29it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-1600",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_1600/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.007782101167315175,
+  "syntax_pass_rate": 0.5486381322957199,
+  "avg_test_pass_rate": 0.010309278350515464,
+  "passed_tasks": 2,
+  "total_tests": 776,
+  "passed_tests": 8,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_1600/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_1600/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_1600/mbpp_cases.jsonl
+2026-07-14 01:37:06 checkpoint_1600 pass_at_1=0.007782101167315175
+2026-07-14 01:37:06 Removing worse checkpoint: dpo/outputs/train_full_dpo_full/checkpoint-1600 (pass_at_1=0.007782101167315175 <= 0.03501945525291829)
+2026-07-14 01:37:06 >>> Evaluating checkpoint_2000 (dpo/outputs/train_full_dpo_full/checkpoint-2000)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 157/290 [00:00<00:00, 1002.36it/s]Loading weights:  89%|████████▉ | 258/290 [00:00<00:00, 943.67it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 811.20it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-2000",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_2000/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.011673151750972763,
+  "syntax_pass_rate": 0.6964980544747081,
+  "avg_test_pass_rate": 0.01288659793814433,
+  "passed_tasks": 3,
+  "total_tests": 776,
+  "passed_tests": 10,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_2000/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_2000/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_2000/mbpp_cases.jsonl
+2026-07-14 01:46:30 checkpoint_2000 pass_at_1=0.011673151750972763
+2026-07-14 01:46:30 Removing worse checkpoint: dpo/outputs/train_full_dpo_full/checkpoint-2000 (pass_at_1=0.011673151750972763 <= 0.03501945525291829)
+2026-07-14 01:46:30 >>> Evaluating checkpoint_2400 (dpo/outputs/train_full_dpo_full/checkpoint-2400)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 159/290 [00:00<00:00, 1573.75it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 983.39it/s] 
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-2400",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_2400/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.01556420233463035,
+  "syntax_pass_rate": 0.6070038910505836,
+  "avg_test_pass_rate": 0.01804123711340206,
+  "passed_tasks": 4,
+  "total_tests": 776,
+  "passed_tests": 14,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_2400/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_2400/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_2400/mbpp_cases.jsonl
+2026-07-14 01:56:13 checkpoint_2400 pass_at_1=0.01556420233463035
+2026-07-14 01:56:13 Removing worse checkpoint: dpo/outputs/train_full_dpo_full/checkpoint-2400 (pass_at_1=0.01556420233463035 <= 0.03501945525291829)
+2026-07-14 01:56:14 >>> Evaluating checkpoint_2800 (dpo/outputs/train_full_dpo_full/checkpoint-2800)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  51%|█████     | 148/290 [00:00<00:00, 872.64it/s]Loading weights:  81%|████████▏ | 236/290 [00:00<00:00, 849.57it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 981.28it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-2800",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_2800/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.019455252918287938,
+  "syntax_pass_rate": 0.6575875486381323,
+  "avg_test_pass_rate": 0.027061855670103094,
+  "passed_tasks": 5,
+  "total_tests": 776,
+  "passed_tests": 21,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_2800/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_2800/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_2800/mbpp_cases.jsonl
+2026-07-14 02:05:53 checkpoint_2800 pass_at_1=0.019455252918287938
+2026-07-14 02:05:53 Removing worse checkpoint: dpo/outputs/train_full_dpo_full/checkpoint-2800 (pass_at_1=0.019455252918287938 <= 0.03501945525291829)
+2026-07-14 02:05:54 >>> Evaluating checkpoint_3200 (dpo/outputs/train_full_dpo_full/checkpoint-3200)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 153/290 [00:00<00:00, 1029.95it/s]Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 986.28it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1081.09it/s]
+[load_model] GPU memory after load: 22.1 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-3200",
+  "predictions": "dpo/outputs/eval_full_dpo_full/checkpoint_3200/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.019455252918287938,
+  "syntax_pass_rate": 0.6575875486381323,
+  "avg_test_pass_rate": 0.023195876288659795,
+  "passed_tasks": 5,
+  "total_tests": 776,
+  "passed_tests": 18,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_full/checkpoint_3200/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_full/checkpoint_3200/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_full/checkpoint_3200/mbpp_cases.jsonl
+2026-07-14 02:15:31 checkpoint_3200 pass_at_1=0.019455252918287938
+2026-07-14 02:15:31 Removing worse checkpoint: dpo/outputs/train_full_dpo_full/checkpoint-3200 (pass_at_1=0.019455252918287938 <= 0.03501945525291829)
+2026-07-14 02:15:31 >>> Evaluating checkpoint_3348 (dpo/outputs/train_full_dpo_full/checkpoint-3348)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/root/siton-tmp/assignment_A/dpo/scripts/mbpp_eval_dpo.py", line 526, in <module>
+    main()
+  File "/root/siton-tmp/assignment_A/dpo/scripts/mbpp_eval_dpo.py", line 473, in main
+    generations = generate_completions(
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/siton-tmp/assignment_A/dpo/scripts/mbpp_eval_dpo.py", line 257, in generate_completions
+    tokenizer, model, torch = load_model(model_path, trust_remote_code)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/siton-tmp/assignment_A/dpo/scripts/mbpp_eval_dpo.py", line 215, in load_model
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 394, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4210, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/cjqsft/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4327, in _load_pretrained_model
+    file_pointer = safe_open(file, framework="pt", device="cpu")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+safetensors_rust.SafetensorError: Error while deserializing header: MetadataIncompleteBuffer
+2026-07-14 02:15:38 [fail] eval checkpoint_3348
+2026-07-14 02:15:38 Best checkpoint kept: dpo/outputs/train_full_dpo_full/checkpoint-400 (checkpoint_400, pass_at_1=0.03501945525291829)
+2026-07-14 02:15:38 Symlink: dpo/outputs/train_full_dpo_full/checkpoint-best
+2026-07-14 02:15:38 Best eval: dpo/outputs/eval_full_dpo_full/best
+2026-07-14 02:15:38 Manifest: dpo/outputs/eval_full_dpo_full/best_checkpoint.json
+checkpoint           pass@1   syntax  kept  status
+-------------------------------------------------------
+checkpoint_400       3.50%  79.38%   yes  ok
+checkpoint_800       1.56%  79.77%    no  ok
+checkpoint_1200      1.95%  75.49%    no  ok
+checkpoint_1600      0.78%  54.86%    no  ok
+checkpoint_2000      1.17%  69.65%    no  ok
+checkpoint_2400      1.56%  60.70%    no  ok
+checkpoint_2800      1.95%  65.76%    no  ok
+checkpoint_3200      1.95%  65.76%    no  ok
+checkpoint_3348           —        —    no  failed
+-------------------------------------------------------
+Best: checkpoint_400 pass@1=3.50% kept=yes
+Summary: dpo/outputs/eval_full_dpo_full/all_checkpoints_summary.jsonl
+Manifest: dpo/outputs/eval_full_dpo_full/best_checkpoint.json
+============================================================
+2026-07-14 10:21:35 Eval+Prune (watch) — train_full_dpo_full
+2026-07-14 10:21:35 Eval+Prune (watch) — train_full_dpo_full
+2026-07-14 10:21:35   train dir : dpo/outputs/train_full_dpo_400_s50
+2026-07-14 10:21:35   train dir : dpo/outputs/train_full_dpo_400_s50
+2026-07-14 10:21:35   eval root : dpo/outputs/eval_full_dpo_400_s50
+2026-07-14 10:21:35   eval root : dpo/outputs/eval_full_dpo_400_s50
+2026-07-14 10:21:35   metric    : pass_at_1
+2026-07-14 10:21:35   metric    : pass_at_1
+2026-07-14 10:21:35   max_eval  : 350
+2026-07-14 10:21:35   max_eval  : 350
+2026-07-14 10:21:35   eval log  : /root/siton-tmp/assignment_A/dpo/log/full/eval_prune_train_full_dpo_full.log
+2026-07-14 10:21:35   eval log  : /root/siton-tmp/assignment_A/dpo/log/full/eval_prune_train_full_dpo_full.log
+2026-07-14 10:21:35   gpu log   : /root/siton-tmp/assignment_A/dpo/gpu/full/eval_prune_train_full_dpo_full.csv
+2026-07-14 10:21:35   gpu log   : /root/siton-tmp/assignment_A/dpo/gpu/full/eval_prune_train_full_dpo_full.csv
+============================================================
+2026-07-14 10:21:35 Watch mode: polling dpo/outputs/train_full_dpo_400_s50 every 20s
+2026-07-14 10:21:35   max_eval_step: 350 (later checkpoints skipped)
+2026-07-14 10:25:30 >>> Evaluating checkpoint_50 (dpo/outputs/train_full_dpo_400_s50/checkpoint-50)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 134/290 [00:00<00:00, 1336.38it/s]Loading weights:  92%|█████████▏| 268/290 [00:00<00:00, 870.53it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 963.73it/s]
+[load_model] GPU memory after load: 5.0 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_400_s50/checkpoint-50",
+  "predictions": "dpo/outputs/eval_full_dpo_400_s50/checkpoint_50/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.042801556420233464,
+  "syntax_pass_rate": 0.8249027237354085,
+  "avg_test_pass_rate": 0.055412371134020616,
+  "passed_tasks": 11,
+  "total_tests": 776,
+  "passed_tests": 43,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_400_s50/checkpoint_50/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_400_s50/checkpoint_50/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_400_s50/checkpoint_50/mbpp_cases.jsonl
+2026-07-14 10:33:07 checkpoint_50 pass_at_1=0.042801556420233464
+2026-07-14 10:33:07 New best: checkpoint_50 (pass_at_1=0.042801556420233464)
+2026-07-14 10:34:02 >>> Evaluating checkpoint_100 (dpo/outputs/train_full_dpo_400_s50/checkpoint-100)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 149/290 [00:00<00:00, 911.74it/s]Loading weights:  83%|████████▎ | 241/290 [00:00<00:00, 886.87it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1004.67it/s]
+[load_model] GPU memory after load: 5.0 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Terminated
+2026-07-14 10:35:45 [fail] eval checkpoint_100
+2026-07-14 10:38:40 >>> Evaluating checkpoint_150 (dpo/outputs/train_full_dpo_400_s50/checkpoint-150)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 137/290 [00:00<00:00, 1004.83it/s]Loading weights:  82%|████████▏ | 238/290 [00:00<00:00, 958.16it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 854.82it/s]
+[load_model] GPU memory after load: 5.0 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_400_s50/checkpoint-150",
+  "predictions": "dpo/outputs/eval_full_dpo_400_s50/checkpoint_150/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.03501945525291829,
+  "syntax_pass_rate": 0.8093385214007782,
+  "avg_test_pass_rate": 0.03994845360824742,
+  "passed_tasks": 9,
+  "total_tests": 776,
+  "passed_tests": 31,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_400_s50/checkpoint_150/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_400_s50/checkpoint_150/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_400_s50/checkpoint_150/mbpp_cases.jsonl
+2026-07-14 10:48:21 checkpoint_150 pass_at_1=0.03501945525291829
+2026-07-14 10:48:21 Removing worse checkpoint: dpo/outputs/train_full_dpo_400_s50/checkpoint-150 (pass_at_1=0.03501945525291829 <= 0.042801556420233464)
+2026-07-14 10:49:36 >>> Evaluating checkpoint_200 (dpo/outputs/train_full_dpo_400_s50/checkpoint-200)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 134/290 [00:00<00:00, 1338.96it/s]Loading weights:  92%|█████████▏| 268/290 [00:00<00:00, 832.91it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 757.35it/s]
+[load_model] GPU memory after load: 5.0 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_400_s50/checkpoint-200",
+  "predictions": "dpo/outputs/eval_full_dpo_400_s50/checkpoint_200/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.01556420233463035,
+  "syntax_pass_rate": 0.8599221789883269,
+  "avg_test_pass_rate": 0.020618556701030927,
+  "passed_tasks": 4,
+  "total_tests": 776,
+  "passed_tests": 16,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_400_s50/checkpoint_200/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_400_s50/checkpoint_200/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_400_s50/checkpoint_200/mbpp_cases.jsonl
+2026-07-14 10:59:33 checkpoint_200 pass_at_1=0.01556420233463035
+2026-07-14 10:59:33 Removing worse checkpoint: dpo/outputs/train_full_dpo_400_s50/checkpoint-200 (pass_at_1=0.01556420233463035 <= 0.042801556420233464)
+2026-07-14 11:00:48 >>> Evaluating checkpoint_250 (dpo/outputs/train_full_dpo_400_s50/checkpoint-250)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 143/290 [00:00<00:00, 1042.97it/s]Loading weights:  86%|████████▌ | 248/290 [00:00<00:00, 978.56it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1092.19it/s]
+[load_model] GPU memory after load: 5.0 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_400_s50/checkpoint-250",
+  "predictions": "dpo/outputs/eval_full_dpo_400_s50/checkpoint_250/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.038910505836575876,
+  "syntax_pass_rate": 0.8521400778210116,
+  "avg_test_pass_rate": 0.06314432989690721,
+  "passed_tasks": 10,
+  "total_tests": 776,
+  "passed_tests": 49,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_400_s50/checkpoint_250/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_400_s50/checkpoint_250/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_400_s50/checkpoint_250/mbpp_cases.jsonl
+2026-07-14 11:11:10 checkpoint_250 pass_at_1=0.038910505836575876
+2026-07-14 11:11:10 Removing worse checkpoint: dpo/outputs/train_full_dpo_400_s50/checkpoint-250 (pass_at_1=0.038910505836575876 <= 0.042801556420233464)
+2026-07-14 11:11:45 >>> Evaluating checkpoint_300 (dpo/outputs/train_full_dpo_400_s50/checkpoint-300)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 123/290 [00:00<00:00, 874.80it/s]Loading weights:  73%|███████▎  | 211/290 [00:00<00:00, 835.82it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 817.19it/s]
+[load_model] GPU memory after load: 5.0 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_400_s50/checkpoint-300",
+  "predictions": "dpo/outputs/eval_full_dpo_400_s50/checkpoint_300/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.011673151750972763,
+  "syntax_pass_rate": 0.8871595330739299,
+  "avg_test_pass_rate": 0.02190721649484536,
+  "passed_tasks": 3,
+  "total_tests": 776,
+  "passed_tests": 17,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_400_s50/checkpoint_300/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_400_s50/checkpoint_300/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_400_s50/checkpoint_300/mbpp_cases.jsonl
+2026-07-14 11:21:05 checkpoint_300 pass_at_1=0.011673151750972763
+2026-07-14 11:21:05 Removing worse checkpoint: dpo/outputs/train_full_dpo_400_s50/checkpoint-300 (pass_at_1=0.011673151750972763 <= 0.042801556420233464)
+2026-07-14 11:22:40 >>> Evaluating checkpoint_350 (dpo/outputs/train_full_dpo_400_s50/checkpoint-350)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 133/290 [00:00<00:00, 1310.39it/s]Loading weights:  91%|█████████▏| 265/290 [00:00<00:00, 654.91it/s] Loading weights: 100%|██████████| 290/290 [00:00<00:00, 713.96it/s]
+[load_model] GPU memory after load: 5.0 GiB free / 23.0 GiB total
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Generated 8 / 257
+Generated 16 / 257
+Generated 24 / 257
+Generated 32 / 257
+Generated 40 / 257
+Generated 48 / 257
+Generated 56 / 257
+Generated 64 / 257
+Generated 72 / 257
+Generated 80 / 257
+Generated 88 / 257
+Generated 96 / 257
+Generated 104 / 257
+Generated 112 / 257
+Generated 120 / 257
+Generated 128 / 257
+Generated 136 / 257
+Generated 144 / 257
+Generated 152 / 257
+Generated 160 / 257
+Generated 168 / 257
+Generated 176 / 257
+Generated 184 / 257
+Generated 192 / 257
+Generated 200 / 257
+Generated 208 / 257
+Generated 216 / 257
+Generated 224 / 257
+Generated 232 / 257
+Generated 240 / 257
+Generated 248 / 257
+Generated 256 / 257
+Generated 257 / 257
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "dpo/outputs/train_full_dpo_400_s50/checkpoint-350",
+  "predictions": "dpo/outputs/eval_full_dpo_400_s50/checkpoint_350/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.019455252918287938,
+  "syntax_pass_rate": 0.8521400778210116,
+  "avg_test_pass_rate": 0.030927835051546393,
+  "passed_tasks": 5,
+  "total_tests": 776,
+  "passed_tests": 24,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}
+Wrote generations to dpo/outputs/eval_full_dpo_400_s50/checkpoint_350/mbpp_generations.jsonl
+Wrote metrics to dpo/outputs/eval_full_dpo_400_s50/checkpoint_350/mbpp_metrics.json
+Wrote cases to dpo/outputs/eval_full_dpo_400_s50/checkpoint_350/mbpp_cases.jsonl
+2026-07-14 11:32:56 checkpoint_350 pass_at_1=0.019455252918287938
+2026-07-14 11:32:56 Removing worse checkpoint: dpo/outputs/train_full_dpo_400_s50/checkpoint-350 (pass_at_1=0.019455252918287938 <= 0.042801556420233464)
+2026-07-14 11:33:37 [skip eval] checkpoint-400 > MAX_EVAL_STEP=350
+2026-07-14 11:33:37 Removing unevaluated checkpoint: dpo/outputs/train_full_dpo_400_s50/checkpoint-400
+2026-07-14 11:33:38 [warn] No best checkpoint retained
+checkpoint           pass@1   syntax  kept  status
+-------------------------------------------------------
+checkpoint_50        4.28%  82.49%   yes  ok
+checkpoint_100            —        —    no  failed
+checkpoint_150       3.50%  80.93%    no  ok
+checkpoint_200       1.56%  85.99%    no  ok
+checkpoint_250       3.89%  85.21%    no  ok
+checkpoint_300       1.17%  88.72%    no  ok
+checkpoint_350       1.95%  85.21%    no  ok
+-------------------------------------------------------
+Best: checkpoint_50 pass@1=4.28% kept=yes
+Summary: dpo/outputs/eval_full_dpo_400_s50/all_checkpoints_summary.jsonl
+Manifest: dpo/outputs/eval_full_dpo_400_s50/best_checkpoint.json

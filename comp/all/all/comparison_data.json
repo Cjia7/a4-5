@@ -1,0 +1,621 @@
+{
+  "models": [
+    {
+      "key": "base",
+      "label": "Base",
+      "category": "baseline",
+      "mbpp": {
+        "path": "dpo/outputs/mbpp_eval_base/mbpp_metrics.json",
+        "model_path": "Qwen1.5-0.5B-Chat",
+        "pass_at_1": 0.0038910505836575876,
+        "pass_at_1_pct": 0.39,
+        "syntax_pass_rate": 0.7898832684824902,
+        "syntax_pass_rate_pct": 78.99,
+        "passed_tasks": 1,
+        "num_tasks": 257,
+        "passed_tests": 7,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 0.9
+      }
+    },
+    {
+      "key": "full_dpo",
+      "label": "Full DPO",
+      "category": "dpo",
+      "train": {
+        "runtime_sec": 1339.0,
+        "runtime_hms": "0:22:19",
+        "runtime_sec_total": 4273.0,
+        "runtime_hms_total": "1:11:13",
+        "total_steps": 3348,
+        "eval_step": 400,
+        "num_epochs": 1,
+        "steps_per_epoch": 1116,
+        "samples_per_sec": 0.749,
+        "steps_per_sec": 0.094,
+        "sec_per_step": 1.28,
+        "sec_per_step_to_eval": 3.35,
+        "train_loss": 0.1552,
+        "loss_at_eval": 0.13370182514190673,
+        "accuracy_at_eval": 0.925000011920929,
+        "eval_time_note": "trainer_log_elapsed"
+      },
+      "gpu": {
+        "peak_mib": 21727,
+        "steady_peak_mib": 21727,
+        "avg_mib": 19579.1,
+        "p95_mib": 21725,
+        "avg_util_pct": 30.6,
+        "peak_pct_gpu": 92.3,
+        "samples": 849
+      },
+      "mbpp": {
+        "path": "dpo/outputs/eval_full_dpo_full/checkpoint_400/mbpp_metrics.json",
+        "model_path": "dpo/outputs/train_full_dpo_full/checkpoint-400",
+        "pass_at_1": 0.03501945525291829,
+        "pass_at_1_pct": 3.5,
+        "syntax_pass_rate": 0.7937743190661478,
+        "syntax_pass_rate_pct": 79.38,
+        "passed_tasks": 9,
+        "num_tasks": 257,
+        "passed_tests": 34,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 4.38,
+        "checkpoint": "checkpoint-400"
+      },
+      "eval_curve": [
+        {
+          "name": "checkpoint_400",
+          "step": 400,
+          "pass_at_1": 0.03501945525291829,
+          "pass_at_1_pct": 3.5,
+          "syntax_pass_rate_pct": 79.38,
+          "passed_tasks": 9,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_800",
+          "step": 800,
+          "pass_at_1": 0.01556420233463035,
+          "pass_at_1_pct": 1.56,
+          "syntax_pass_rate_pct": 79.77,
+          "passed_tasks": 4,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_1200",
+          "step": 1200,
+          "pass_at_1": 0.019455252918287938,
+          "pass_at_1_pct": 1.95,
+          "syntax_pass_rate_pct": 75.49,
+          "passed_tasks": 5,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_1600",
+          "step": 1600,
+          "pass_at_1": 0.007782101167315175,
+          "pass_at_1_pct": 0.78,
+          "syntax_pass_rate_pct": 54.86,
+          "passed_tasks": 2,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_2000",
+          "step": 2000,
+          "pass_at_1": 0.011673151750972763,
+          "pass_at_1_pct": 1.17,
+          "syntax_pass_rate_pct": 69.65,
+          "passed_tasks": 3,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_2400",
+          "step": 2400,
+          "pass_at_1": 0.01556420233463035,
+          "pass_at_1_pct": 1.56,
+          "syntax_pass_rate_pct": 60.7,
+          "passed_tasks": 4,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_2800",
+          "step": 2800,
+          "pass_at_1": 0.019455252918287938,
+          "pass_at_1_pct": 1.95,
+          "syntax_pass_rate_pct": 65.76,
+          "passed_tasks": 5,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_3200",
+          "step": 3200,
+          "pass_at_1": 0.019455252918287938,
+          "pass_at_1_pct": 1.95,
+          "syntax_pass_rate_pct": 65.76,
+          "passed_tasks": 5,
+          "num_tasks": 257
+        }
+      ]
+    },
+    {
+      "key": "lora_dpo",
+      "label": "LoRA DPO",
+      "category": "dpo",
+      "train": {
+        "runtime_sec": 1539.0,
+        "runtime_hms": "0:25:39",
+        "runtime_sec_total": 1539.0,
+        "runtime_hms_total": "0:25:39",
+        "total_steps": 3348,
+        "eval_step": 400,
+        "num_epochs": 3,
+        "steps_per_epoch": 1116,
+        "samples_per_sec": null,
+        "steps_per_sec": null,
+        "sec_per_step": 0.46,
+        "sec_per_step_to_eval": 3.85,
+        "train_loss": 0.5854899883270264,
+        "loss_at_eval": 0.5854899883270264,
+        "accuracy_at_eval": 0.800000011920929,
+        "eval_time_note": "trainer_log_elapsed"
+      },
+      "gpu": {
+        "peak_mib": 16745,
+        "steady_peak_mib": 14947,
+        "avg_mib": 11757.1,
+        "p95_mib": 13401,
+        "avg_util_pct": 17.4,
+        "peak_pct_gpu": 71.1,
+        "samples": 1263
+      },
+      "mbpp": {
+        "path": "dpo/outputs/eval_lora_dpo_full/checkpoint_400/mbpp_metrics.json",
+        "model_path": "dpo/outputs/train_lora_dpo_full/checkpoint-400",
+        "pass_at_1": 0.12062256809338522,
+        "pass_at_1_pct": 12.06,
+        "syntax_pass_rate": 0.8793774319066148,
+        "syntax_pass_rate_pct": 87.94,
+        "passed_tasks": 31,
+        "num_tasks": 257,
+        "passed_tests": 112,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 14.43,
+        "checkpoint": "checkpoint-400"
+      },
+      "eval_curve": [
+        {
+          "name": "checkpoint_400",
+          "step": 400,
+          "pass_at_1": 0.12062256809338522,
+          "pass_at_1_pct": 12.06,
+          "syntax_pass_rate_pct": 87.94,
+          "passed_tasks": 31,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_800",
+          "step": 800,
+          "pass_at_1": 0.09727626459143969,
+          "pass_at_1_pct": 9.73,
+          "syntax_pass_rate_pct": 85.6,
+          "passed_tasks": 25,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_1200",
+          "step": 1200,
+          "pass_at_1": 0.08560311284046693,
+          "pass_at_1_pct": 8.56,
+          "syntax_pass_rate_pct": 83.27,
+          "passed_tasks": 22,
+          "num_tasks": 257
+        }
+      ]
+    },
+    {
+      "key": "simpo",
+      "label": "SimPO",
+      "category": "dpo",
+      "train": {
+        "runtime_sec": 1760.0,
+        "runtime_hms": "0:29:20",
+        "runtime_sec_total": 1.516,
+        "runtime_hms_total": "0:00:01",
+        "total_steps": 3348,
+        "eval_step": 400,
+        "num_epochs": 3,
+        "steps_per_epoch": 1116,
+        "samples_per_sec": 1.765,
+        "steps_per_sec": 0.221,
+        "sec_per_step": 0.0,
+        "sec_per_step_to_eval": 4.4,
+        "train_loss": 0.8048,
+        "loss_at_eval": 0.9808833122253418,
+        "accuracy_at_eval": 0.375,
+        "eval_time_note": "trainer_log_elapsed"
+      },
+      "gpu": {
+        "peak_mib": 11161,
+        "steady_peak_mib": 11161,
+        "avg_mib": 9521.0,
+        "p95_mib": 11161,
+        "avg_util_pct": 79.5,
+        "peak_pct_gpu": 47.4,
+        "samples": 3005
+      },
+      "mbpp": {
+        "path": "dpo/outputs/eval_lora_simpo_full/checkpoint_400/mbpp_metrics.json",
+        "model_path": "dpo/outputs/train_lora_simpo_full/checkpoint-400",
+        "pass_at_1": 0.12840466926070038,
+        "pass_at_1_pct": 12.84,
+        "syntax_pass_rate": 0.8599221789883269,
+        "syntax_pass_rate_pct": 85.99,
+        "passed_tasks": 33,
+        "num_tasks": 257,
+        "passed_tests": 118,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 15.21,
+        "checkpoint": "checkpoint-400"
+      },
+      "eval_curve": [
+        {
+          "name": "checkpoint_400",
+          "step": 400,
+          "pass_at_1": 0.12840466926070038,
+          "pass_at_1_pct": 12.84,
+          "syntax_pass_rate_pct": 85.99,
+          "passed_tasks": 33,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_800",
+          "step": 800,
+          "pass_at_1": 0.08171206225680934,
+          "pass_at_1_pct": 8.17,
+          "syntax_pass_rate_pct": 84.44,
+          "passed_tasks": 21,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_1200",
+          "step": 1200,
+          "pass_at_1": 0.027237354085603113,
+          "pass_at_1_pct": 2.72,
+          "syntax_pass_rate_pct": 57.98,
+          "passed_tasks": 7,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_1600",
+          "step": 1600,
+          "pass_at_1": 0.0,
+          "pass_at_1_pct": 0.0,
+          "syntax_pass_rate_pct": 10.12,
+          "passed_tasks": 0,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_2000",
+          "step": 2000,
+          "pass_at_1": 0.0,
+          "pass_at_1_pct": 0.0,
+          "syntax_pass_rate_pct": 0.39,
+          "passed_tasks": 0,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_2400",
+          "step": 2400,
+          "pass_at_1": 0.0,
+          "pass_at_1_pct": 0.0,
+          "syntax_pass_rate_pct": 0.0,
+          "passed_tasks": 0,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_2800",
+          "step": 2800,
+          "pass_at_1": 0.0,
+          "pass_at_1_pct": 0.0,
+          "syntax_pass_rate_pct": 0.78,
+          "passed_tasks": 0,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_3200",
+          "step": 3200,
+          "pass_at_1": 0.0,
+          "pass_at_1_pct": 0.0,
+          "syntax_pass_rate_pct": 0.78,
+          "passed_tasks": 0,
+          "num_tasks": 257
+        },
+        {
+          "name": "final",
+          "step": 3348,
+          "pass_at_1": 0.0,
+          "pass_at_1_pct": 0.0,
+          "syntax_pass_rate_pct": 1.17,
+          "passed_tasks": 0,
+          "num_tasks": 257
+        }
+      ]
+    },
+    {
+      "key": "orpo",
+      "label": "ORPO",
+      "category": "dpo",
+      "train": {
+        "runtime_sec": 1204.0,
+        "runtime_hms": "0:20:04",
+        "runtime_sec_total": 2784.0,
+        "runtime_hms_total": "0:46:24",
+        "total_steps": 800,
+        "eval_step": 400,
+        "num_epochs": 1,
+        "steps_per_epoch": 1116,
+        "samples_per_sec": 2.299,
+        "steps_per_sec": 0.287,
+        "sec_per_step": 3.48,
+        "sec_per_step_to_eval": 3.01,
+        "train_loss": 0.8308,
+        "loss_at_eval": 0.8110944747924804,
+        "accuracy_at_eval": 0.3499999940395355,
+        "eval_time_note": "trainer_log_elapsed"
+      },
+      "gpu": {
+        "peak_mib": 8831,
+        "steady_peak_mib": 8831,
+        "avg_mib": 8777.4,
+        "p95_mib": 8831,
+        "avg_util_pct": 16.3,
+        "peak_pct_gpu": 37.5,
+        "samples": 554,
+        "checkpoint_spikes_removed": true
+      },
+      "mbpp": {
+        "path": "dpo/outputs/eval_lora_orpo_full/checkpoint_400/mbpp_metrics.json",
+        "model_path": "dpo/outputs/train_lora_orpo_full/checkpoint-400",
+        "pass_at_1": 0.13618677042801555,
+        "pass_at_1_pct": 13.62,
+        "syntax_pass_rate": 0.8132295719844358,
+        "syntax_pass_rate_pct": 81.32,
+        "passed_tasks": 35,
+        "num_tasks": 257,
+        "passed_tests": 114,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 14.69,
+        "checkpoint": "checkpoint-400"
+      },
+      "eval_curve": [
+        {
+          "name": "checkpoint_400",
+          "step": 400,
+          "pass_at_1": 0.13618677042801555,
+          "pass_at_1_pct": 13.62,
+          "syntax_pass_rate_pct": 81.32,
+          "passed_tasks": 35,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_800",
+          "step": 800,
+          "pass_at_1": 0.1245136186770428,
+          "pass_at_1_pct": 12.45,
+          "syntax_pass_rate_pct": 83.27,
+          "passed_tasks": 32,
+          "num_tasks": 257
+        }
+      ]
+    },
+    {
+      "key": "kto",
+      "label": "KTO",
+      "category": "dpo",
+      "train": {
+        "runtime_sec": 1694.0,
+        "runtime_hms": "0:28:14",
+        "runtime_sec_total": 3767.0,
+        "runtime_hms_total": "1:02:47",
+        "total_steps": 800,
+        "eval_step": 400,
+        "num_epochs": 1,
+        "steps_per_epoch": 1863,
+        "samples_per_sec": 1.699,
+        "steps_per_sec": 0.212,
+        "sec_per_step": 4.71,
+        "sec_per_step_to_eval": 4.24,
+        "train_loss": 0.4709,
+        "loss_at_eval": 0.49633445739746096,
+        "accuracy_at_eval": null,
+        "eval_time_note": "trainer_log_elapsed"
+      },
+      "gpu": {
+        "peak_mib": 10813,
+        "steady_peak_mib": 10813,
+        "avg_mib": 7446.0,
+        "p95_mib": 9179,
+        "avg_util_pct": 17.1,
+        "peak_pct_gpu": 45.9,
+        "samples": 748
+      },
+      "mbpp": {
+        "path": "dpo/outputs/eval_lora_kto_full/checkpoint_400/mbpp_metrics.json",
+        "model_path": "dpo/outputs/train_lora_kto_full/checkpoint-400",
+        "pass_at_1": 0.11284046692607004,
+        "pass_at_1_pct": 11.28,
+        "syntax_pass_rate": 0.867704280155642,
+        "syntax_pass_rate_pct": 86.77,
+        "passed_tasks": 29,
+        "num_tasks": 257,
+        "passed_tests": 110,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 14.18,
+        "checkpoint": "checkpoint-400"
+      },
+      "eval_curve": [
+        {
+          "name": "checkpoint_400",
+          "step": 400,
+          "pass_at_1": 0.11284046692607004,
+          "pass_at_1_pct": 11.28,
+          "syntax_pass_rate_pct": 86.77,
+          "passed_tasks": 29,
+          "num_tasks": 257
+        },
+        {
+          "name": "checkpoint_800",
+          "step": 800,
+          "pass_at_1": 0.11284046692607004,
+          "pass_at_1_pct": 11.28,
+          "syntax_pass_rate_pct": 84.82,
+          "passed_tasks": 29,
+          "num_tasks": 257
+        }
+      ]
+    },
+    {
+      "key": "grpo",
+      "label": "GRPO",
+      "category": "rl",
+      "train": {
+        "runtime_sec_total": 15244.51,
+        "runtime_hms_total": "4:14:04",
+        "runtime_sec": 1632.0,
+        "runtime_hms": "0:27:12",
+        "eval_step": 163,
+        "max_steps": 1630,
+        "sec_per_step": 9.35,
+        "sec_per_step_to_eval": 10.01,
+        "avg_reward": 0.3643,
+        "num_generations": 4,
+        "eval_time_note": "cached_from_full_run"
+      },
+      "gpu": {
+        "peak_mib": 11477,
+        "steady_peak_mib": 11477,
+        "avg_mib": 11060.7,
+        "p95_mib": 11477,
+        "avg_util_pct": 20.0,
+        "peak_pct_gpu": 48.7,
+        "samples": 3025,
+        "note": "cached_from_full_run"
+      },
+      "mbpp": {
+        "path": "rl/outputs/eval_lora_grpo_full/checkpoint_163/mbpp_metrics.json",
+        "model_path": "rl/outputs/train_lora_grpo_full/checkpoint-163",
+        "pass_at_1": 0.12062256809338522,
+        "pass_at_1_pct": 12.06,
+        "syntax_pass_rate": 0.8638132295719845,
+        "syntax_pass_rate_pct": 86.38,
+        "passed_tasks": 31,
+        "num_tasks": 257,
+        "passed_tests": 112,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 14.43,
+        "checkpoint": "checkpoint-163"
+      }
+    },
+    {
+      "key": "ppo",
+      "label": "PPO",
+      "category": "rl",
+      "train": {
+        "runtime_sec_total": 9355.07,
+        "runtime_hms_total": "2:35:55",
+        "runtime_sec": 7484.06,
+        "runtime_hms": "2:04:44",
+        "eval_step": 1304,
+        "max_steps": 1630,
+        "sec_per_step": 5.74,
+        "sec_per_step_to_eval": 5.74,
+        "avg_reward": 0.3777,
+        "num_generations": null,
+        "eval_time_note": "estimated_proportional"
+      },
+      "gpu": {
+        "peak_mib": 3647,
+        "steady_peak_mib": 844,
+        "avg_mib": 1197.4,
+        "p95_mib": 844,
+        "avg_util_pct": 8.4,
+        "peak_pct_gpu": 15.5,
+        "samples": 5
+      },
+      "mbpp": {
+        "path": "rl/outputs/eval_lora_ppo_full/checkpoint_1304_best/mbpp_metrics.json",
+        "model_path": "rl/outputs/train_lora_ppo_full/checkpoint-1304",
+        "pass_at_1": 0.1245136186770428,
+        "pass_at_1_pct": 12.45,
+        "syntax_pass_rate": 0.8326848249027238,
+        "syntax_pass_rate_pct": 83.27,
+        "passed_tasks": 32,
+        "num_tasks": 257,
+        "passed_tests": 133,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 17.14,
+        "checkpoint": "checkpoint-1304"
+      }
+    },
+    {
+      "key": "ppo_v2",
+      "label": "PPOv2",
+      "category": "rl",
+      "train": {
+        "runtime_sec_total": 3128.81,
+        "runtime_hms_total": "0:52:08",
+        "runtime_sec": 3126.0,
+        "runtime_hms": "0:52:06",
+        "eval_step": 489,
+        "max_steps": 489,
+        "sec_per_step": 6.4,
+        "sec_per_step_to_eval": 6.39,
+        "avg_reward": 0.2174,
+        "num_generations": null,
+        "eval_time_note": null
+      },
+      "gpu": {
+        "peak_mib": 7865,
+        "steady_peak_mib": 7865,
+        "avg_mib": 6370.4,
+        "p95_mib": 7669,
+        "avg_util_pct": 53.4,
+        "peak_pct_gpu": 33.4,
+        "samples": 622
+      },
+      "mbpp": {
+        "path": "rl/outputs/eval_lora_ppo_v2/checkpoint_489/mbpp_metrics.json",
+        "model_path": "rl/outputs/train_lora_ppo_v2/checkpoint-489",
+        "pass_at_1": 0.13229571984435798,
+        "pass_at_1_pct": 13.23,
+        "syntax_pass_rate": 0.8560311284046692,
+        "syntax_pass_rate_pct": 85.6,
+        "passed_tasks": 34,
+        "num_tasks": 257,
+        "passed_tests": 122,
+        "total_tests": 776,
+        "avg_test_pass_rate_pct": 15.72,
+        "checkpoint": "checkpoint-489"
+      }
+    }
+  ],
+  "gpu_total_mib": 23552,
+  "sft_reference_mbpp": {
+    "path": "dpo/outputs/with/eval_sft/mbpp_metrics.json",
+    "model_path": "sft/outputs_cgh/qwen15_sft_with_signature",
+    "pass_at_1": 0.11673151750972763,
+    "pass_at_1_pct": 11.67,
+    "syntax_pass_rate": 0.8638132295719845,
+    "syntax_pass_rate_pct": 86.38,
+    "passed_tasks": 30,
+    "num_tasks": 257,
+    "passed_tests": 109,
+    "total_tests": 776,
+    "avg_test_pass_rate_pct": 14.05
+  },
+  "notes": {
+    "dpo_eval_protocol": "Preference methods re-trained with save_steps=400; MBPP reported at best checkpoint (all peak at step 400).",
+    "generated": "2026-07-14"
+  }
+}

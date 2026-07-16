@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment A · 实验对比 Dashboard</title>
+  <link rel="stylesheet" href="styles.css?v=20260714-bon-v2-note" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Experiment Dashboard</div>
+      <div class="brand-sub">comp/ 分析报告汇总</div>
+      <nav>
+        <a href="#overview" class="nav-link active" data-section="overview">全模型对比</a>
+        <a href="#full-lora" class="nav-link" data-section="full-lora">Full vs LoRA DPO</a>
+        <a href="#simpo-orpo" class="nav-link" data-section="simpo-orpo">SimPO / ORPO vs DPO</a>
+        <a href="#a5-tts-cmp" class="nav-link" data-section="a5-tts-cmp">A5 TTS 策略对比</a>
+      </nav>
+      <p class="footer-note" style="margin-top:2rem">数据来源：<code>comp/</code> 下 JSON 与 Markdown 报告</p>
+    </aside>
+
+    <main>
+      <!-- Overview -->
+      <section id="overview" class="section active">
+        <h1>全模型训练成本与 MBPP 效果</h1>
+        <p class="lead">
+          对比 Base、Full DPO、LoRA DPO、SimPO、ORPO、KTO、GRPO、PPO、PPOv2。
+          偏好优化方法已按 <strong>每 400 step 存盘</strong>重评，主结果取最优 checkpoint（均为 step 400）；
+          时间统计为<strong>到达评测 checkpoint 的耗时</strong>。
+          ORPO 峰值显存按<strong>稳态 8.8 GB</strong>统计（已剔除存盘尖峰）。
+        </p>
+
+        <div id="overview-cards" class="cards"></div>
+
+        <h2>交互图表</h2>
+        <div class="chart-grid">
+          <div class="chart-box"><h3>MBPP pass@1</h3><div class="chart-wrap"><canvas id="chart-pass1"></canvas></div></div>
+          <div class="chart-box"><h3>至 ckpt 训练时长</h3><div class="chart-wrap"><canvas id="chart-time"></canvas></div></div>
+          <div class="chart-box"><h3>峰值 GPU 显存</h3><div class="chart-wrap"><canvas id="chart-gpu"></canvas></div></div>
+          <div class="chart-box"><h3>平均单步耗时</h3><div class="chart-wrap"><canvas id="chart-sec-step"></canvas></div></div>
+        </div>
+
+        <h2>汇总表</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>模型</th>
+              <th>pass@1</th>
+              <th>通过题数</th>
+              <th>至 ckpt 时长</th>
+              <th>单步耗时</th>
+              <th>峰值显存</th>
+              <th>评测 ckpt</th>
+            </tr>
+          </thead>
+          <tbody id="overview-table-body"></tbody>
+        </table>
+
+        <h2>完整报告</h2>
+        <div id="md-overview" class="markdown-body loading">加载报告中…</div>
+      </section>
+
+      <!-- Full vs LoRA -->
+      <section id="full-lora" class="section">
+        <h1>Full Finetuning vs LoRA DPO</h1>
+        <p class="lead">全参数 DPO 与 LoRA DPO：显存 / 速度对比，以及 <code>eval_*_full</code> 下 ckpt-400 早停后的 MBPP（LoRA 显著更优）。</p>
+
+        <div id="full-lora-cards" class="cards"></div>
+
+        <div class="chart-grid">
+          <div class="chart-box" style="grid-column: 1 / -1">
+            <h3>pass@1 与峰值显存对比</h3>
+            <div class="chart-wrap"><canvas id="chart-full-lora"></canvas></div>
+          </div>
+        </div>
+
+        <h2>指标对比</h2>
+        <table>
+          <thead><tr><th>指标</th><th>Full DPO</th><th>LoRA DPO</th></tr></thead>
+          <tbody id="full-lora-table-body"></tbody>
+        </table>
+
+        <h2>完整报告</h2>
+        <div id="md-full-lora" class="markdown-body loading">加载报告中…</div>
+      </section>
+
+      <!-- SimPO / ORPO -->
+      <section id="simpo-orpo" class="section">
+        <h1>SimPO / ORPO vs 标准 DPO</h1>
+        <p class="lead">
+          验证无 reference model 的偏好优化在显存、训练效率上的优势；
+          稳态峰值显存 DPO ≈ 11.3 GB，ORPO / SimPO ≈ <strong>8.8 GB（−22%）</strong>；
+          ORPO 存盘尖峰已从统计与曲线中剔除。MBPP 以 ckpt-400 早停结果修订。
+        </p>
+
+        <div id="simpo-cards" class="cards"></div>
+
+        <div class="chart-grid">
+          <div class="chart-box"><h3>稳态峰值显存</h3><div class="chart-wrap"><canvas id="chart-simpo-gpu"></canvas></div></div>
+          <div class="chart-box"><h3>MBPP pass@1</h3><div class="chart-wrap"><canvas id="chart-simpo-pass"></canvas></div></div>
+        </div>
+
+        <div class="chart-box" style="margin-top:1rem">
+          <h3>训练过程显存曲线（ORPO 已剔除存盘尖峰）</h3>
+          <img id="simpo-gpu-curve" class="report-figure" src="simpo_orpo_vs_dpo/gpu_memory.png?v=20260714-orpo-gpu-clean" alt="GPU memory during training" />
+        </div>
+
+        <h2>三方法对比</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>方法</th>
+              <th>Reference Model</th>
+              <th>训练时长</th>
+              <th>稳态峰值显存</th>
+              <th>吞吐</th>
+              <th>Reward Acc</th>
+              <th>pass@1</th>
+            </tr>
+          </thead>
+          <tbody id="simpo-table-body"></tbody>
+        </table>
+
+        <h2>完整报告</h2>
+        <div id="md-simpo" class="markdown-body loading">加载报告中…</div>
+      </section>
+
+      <!-- A5 TTS 策略对比 -->
+      <section id="a5-tts-cmp" class="section">
+        <h1>Test-Time Scaling 策略效果与成本对比</h1>
+        <p class="lead">统一 checkpoint · 统一评测集 · 准确率 vs Token vs 墙钟耗时</p>
+        <div class="meta-row">
+          <span class="badge primary">模型：PPO checkpoint-1304</span>
+          <span class="badge green">MBPP sanitized test · 257 题</span>
+          <span class="badge amber">Greedy 基线：12.45% pass@1</span>
+          <span class="badge">2026-07-13</span>
+        </div>
+
+        <nav class="toc">
+          <strong style="color:#94a3b8;">目录</strong>
+          <ol>
+            <li><a href="#a5-setup">实验设置与可比性说明</a></li>
+            <li><a href="#a5-greedy-why">为什么 Greedy 基线相对较高？</a></li>
+            <li><a href="#a5-sc-ref">SC / Reflexion 为何弱于基线</a></li>
+            <li><a href="#a5-summary">核心结论一览</a></li>
+            <li><a href="#a5-main">主对比表（效果 + 成本）</a></li>
+            <li><a href="#a5-oracle">Oracle 上界与选优 gap</a></li>
+            <li><a href="#a5-phase">分阶段成本分解</a></li>
+            <li><a href="#a5-tradeoff">性价比分析</a></li>
+            <li><a href="#a5-ownership">模块归属</a></li>
+            <li><a href="#a5-artifacts">产物路径</a></li>
+            <li><a href="#a5-best">当前最优结果（ORPO@400 + Best-of-N）</a></li>
+          </ol>
+        </nav>
+
+        <div id="a5-setup">
+          <h2>1. 实验设置与可比性说明</h2>
+          <div class="card highlight">
+            <div class="card-title"><span class="dot blue"></span>统一条件</div>
+            <ul>
+              <li><strong>模型</strong>：<code class="path">rl/outputs/train_lora_ppo_full/checkpoint-1304</code></li>
+              <li><strong>评测集</strong>：MBPP sanitized test，257 题，zero-shot prompt（example task IDs: 2,3,4）</li>
+              <li><strong>评测底座</strong>：共用 <code>dpo/scripts/mbpp_eval_dpo.py</code>（prompt 构造、代码抽取、assert 执行）</li>
+              <li><strong>Greedy 基线</strong>：MBPP 官方模板 + <code>temperature=0</code> 单次解码，作为所有 TTS 策略的成本下界</li>
+            </ul>
+          </div>
+          <div class="note">
+            <strong>可比性要点：</strong>Greedy / CoT / ToT（<code>a5_cgh/</code>）与 SC / BoN / Reflexion（<code>a5/</code>）在 prompt 构造、chat template、执行评测上对齐同一底座。
+            Greedy 每题 input token = <span class="num">148.9</span>，与 a5 多采样策略的单次生成 token 完全一致，验证了 prompt 一致性。
+            CoT 使用结构化 Prompt（Reasoning / Key steps / Final code），与 Greedy 的 MBPP 官方模板不同，属于 Prompt 结构对比而非纯 TTS 对比。
+          </div>
+        </div>
+
+        <div id="a5-greedy-why">
+          <h2>2. 为什么 Greedy 基线相对较高？</h2>
+          <p>
+            Greedy pass@1 = <strong class="num">12.45%</strong>（32/257）在对比表中高于 CoT、ToT、SC、Reflexion，
+            容易让人怀疑是否评测有误。以下为数据核查后的解释：<strong>并非虚高，而是该 checkpoint 在 MBPP 官方协议下的可靠单路径表现</strong>。
+          </p>
+
+          <h3>2.1 12.45% 对该模型是正常水平，不是异常值</h3>
+          <table>
+            <thead><tr><th>来源</th><th>协议</th><th>pass@1</th></tr></thead>
+            <tbody>
+              <tr><td>a5_cgh Greedy（本实验）</td><td>MBPP 官方 + T=0</td><td class="num">12.45%</td></tr>
+              <tr><td>rl PPO v2 多个 checkpoint</td><td>同上</td><td class="num">12.0% ~ 13.2%</td></tr>
+              <tr><td>sft_cgh_dataop3 同协议评测</td><td>同上</td><td class="num">12.45%</td></tr>
+              <tr><td>SFT + 签名协议（不同口径）</td><td>函数签名注入</td><td class="num warn">25.68%（不可直接比）</td></tr>
+            </tbody>
+          </table>
+          <p class="muted">PPO-1304 在 MBPP 官方 prompt 下本来就在 12% 左右；与 SFT 签名协议的 25% 是不同评测口径，不能混为一谈。</p>
+
+          <h3>2.2 Greedy 做对了什么</h3>
+          <div class="card">
+            <ul>
+              <li><strong>Prompt 最贴合模型</strong>：MBPP 官方 <code>[BEGIN]</code> / <code>[DONE]</code> 模板，PPO 对齐阶段即在此格式上训练/评测</li>
+              <li><strong>确定性解码</strong>：<code>temperature=0</code>，取模型对该 prompt 的最优单条路径</li>
+              <li><strong>代码抽取成熟</strong>：<code>extract_candidate_code</code> 对 [BEGIN] 后内容抽取，与 RL/DPO 评测链路一致</li>
+              <li><strong>Token 侧证</strong>：每题 input = <span class="num">148.9</span> token，与 a5 多采样策略的单次生成完全一致，说明 prompt 构造无偏差</li>
+            </ul>
+          </div>
+
+          <h3>2.3 其他策略为什么反而更低</h3>
+          <table>
+            <thead>
+              <tr><th>策略</th><th>pass@1</th><th>低于 Greedy 的主要原因</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CoT</td><td class="num">10.12%</td>
+                <td>换用结构化 Prompt（Reasoning / Final code），模型常输出占位符或错误函数签名；<strong>12 题 Greedy 过、CoT 不过</strong></td>
+              </tr>
+              <tr>
+                <td>ToT</td><td class="num">6.23%</td>
+                <td>thought→code 两阶段搜索，syntax 98.4% 但计划质量差，逻辑错误多</td>
+              </tr>
+              <tr>
+                <td>Self-Consistency</td><td class="num">7.39%</td>
+                <td>10× T=0.7 采样 + 投票；oracle pass@k = <span class="num">24.9%</span> 说明采样池有好答案，但<strong>投票选错</strong>（gap 17.5 pp）。详见 <a href="#a5-sc-ref">§3.1</a></td>
+              </tr>
+              <tr>
+                <td>Reflexion initial</td><td class="num">6.23%</td>
+                <td>首次生成用 <strong>T=0.7 采样，非 greedy</strong>；与 Greedy 12.45% 不是同一种解码，不可直接比。详见 <a href="#a5-sc-ref">§3.2</a></td>
+              </tr>
+              <tr>
+                <td>Reflexion 最终</td><td class="num">8.56%</td>
+                <td>反思挽救 +6 题，但仍低于 Greedy；initial 弱起点 + 低质量反思未能超越单路径 T=0。详见 <a href="#a5-sc-ref">§3.2</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>2.4 Case 分析：Greedy 过、CoT 不过（task 133）</h3>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span class="dot green"></span>Greedy · 3/3 通过</div>
+              <pre>def sum_negativenum(num_list):
+    total = 0
+    for num in num_list:
+        if num &lt; 0:
+            total += num
+    return total</pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot amber"></span>CoT · 0/3 通过</div>
+              <pre># complete executable Python code here
+
+def sum_negativenum(n):
+    if n == 0 or n &lt; 0:
+        return 0
+    else:
+        return (n + sum_negativenum(n-1))</pre>
+              <p class="muted">列表题被当成单数字递归，且含 Prompt 占位符残留。</p>
+            </div>
+          </div>
+
+          <h3>2.5 Greedy 并不是最高 — Best-of-N 才是</h3>
+          <div class="card highlight">
+            <div class="card-title"><span class="dot blue"></span>能力上界 vs 单路径基线</div>
+            <pre>Best-of-N pass@1 = 23.35%  ← 模型能力上界（8 候选 + 重排）
+        ↑
+Greedy pass@1 = 12.45%    ← 单次 T=0 + 官方 prompt（最稳单路径）
+        ↓
+CoT / SC / ToT / Reflexion ← 换 prompt 或加随机性/搜索，本次配置下反而更低</pre>
+            <ul>
+              <li>模型<strong>有能力</strong>做对更多题（BoN 60/257，SC oracle 64/257）</li>
+              <li>Greedy 12.45% 是<strong>单路径确定性输出</strong>的上限，不是模型总上限</li>
+              <li>TTS 的价值 = 用更多 compute 换更高 pass@1；本次只有 BoN 成功兑现，SC/ToT 未兑现</li>
+            </ul>
+          </div>
+
+          <div class="note">
+            <strong>验收口径：</strong>Greedy 12.45% 是 PPO-1304 在 MBPP 官方协议下的可靠成本下界。
+            它高于 CoT/ToT/SC/Reflexion，是因为这些策略换了 prompt 或引入采样/搜索，而当前模型在这些设置下表现更差——这不是 Greedy 虚高，而是<strong>其他策略在此 checkpoint 上未调优</strong>。
+            下一节对 SC 与 Reflexion 做更细的原因拆解与案例分析。
+          </div>
+        </div>
+
+        <div id="a5-sc-ref">
+          <h2>3. Self-Consistency / Reflexion 为何弱于 Greedy</h2>
+          <p>
+            相对 Greedy（12.45%，32/257），Self-Consistency 最终仅 <strong class="num">7.39%</strong>（19/257，−5.1 pp），
+            Reflexion 最终仅 <strong class="num">8.56%</strong>（22/257，−3.9 pp）。
+            两者都花了约 <strong>10×</strong> token，却仍低于单次 T=0 解码。下面按「机制原因 → 数据证据 → 案例」说明。
+          </p>
+
+          <h3>3.1 Self-Consistency：采样有效，投票失效</h3>
+          <div class="card highlight">
+            <div class="card-title"><span class="dot amber"></span>可能原因（按重要性）</div>
+            <ol>
+              <li>
+                <strong>选优策略与代码任务不匹配</strong>：使用 <code>execution_signature</code>
+               （通过测例位图 / 通过数 / 错误类型）做多数票。大量错误答案在「0 测例通过、全 False 位图」上签名相同，
+                会聚成超大错误簇，把稀有正确答案淹没。
+              </li>
+              <li>
+                <strong>正确解在采样池里是少数派</strong>：oracle 有解但投票失败的 45 题中，池内正确样本数多为 1–2 条
+                （均值约 1.8/10），无法靠票数胜出。
+              </li>
+              <li>
+                <strong>T=0.7 多样性引入噪声</strong>：相对 Greedy 的确定性最优路径，10× 采样放大了错误模式的「共识」——
+                错法相似比对法正确更常见。Greedy 做对而 SC 选错的有 <strong>17 题</strong>；其中 16 题采样池里其实已有正解。
+              </li>
+              <li>
+                <strong>与 BoN 对比说明瓶颈在选优而非生成</strong>：同量级多采样下，BoN 用执行反馈做 lexicographic 重排可到 23.35%，
+                SC 投票只有 7.39%，oracle gap 达 <strong>17.5 pp</strong>（24.90% → 7.39%）。
+              </li>
+            </ol>
+          </div>
+
+          <table>
+            <thead>
+              <tr><th>证据项</th><th>数值</th><th>含义</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SC pass@1 / oracle pass@k</td>
+                <td class="num">7.39% / 24.90%</td>
+                <td>池子有答案，投票选不出来</td>
+              </tr>
+              <tr>
+                <td>oracle 有解但投票失败</td>
+                <td class="num">45 / 64</td>
+                <td>约 70% 的「可做对」题被多数票丢掉</td>
+              </tr>
+              <tr>
+                <td>失败题中多数簇为 0-pass 签名</td>
+                <td class="num">227 题</td>
+                <td>「全错同一签名」绑架多数票</td>
+              </tr>
+              <tr>
+                <td>Greedy 过、SC 不过</td>
+                <td class="num">17 题</td>
+                <td>T=0 单路径比 10× 投票更稳</td>
+              </tr>
+              <tr>
+                <td>投票失败时池内正确样本数</td>
+                <td class="num">多为 1～2（均值 1.8）</td>
+                <td>正确解是少数派，注定输给错误共识</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>案例 A · task 133（求负元素之和）：Greedy 对，正解在池中，投票选错</h4>
+          <p class="muted">
+            题意：对列表中负数求和。10 条采样里仅 sample#7 全过（1/10）；其余 9 条签名均为「0 测例通过」，
+            形成 9 票错误多数簇，SC 选中了「对每个元素取 abs 再累加」的错误实现。
+          </p>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span class="dot green"></span>Greedy · 3/3 通过</div>
+              <pre>def sum_negativenum(num_list):
+    total = 0
+    for num in num_list:
+        if num &lt; 0:
+            total += num
+    return total</pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot amber"></span>SC 投票选中 · 0/3</div>
+              <pre>def sum_negativenum(num_list):
+    if len(num_list) == 0:
+        return 0
+    else:
+        total = 0
+        for num in num_list:
+            total += abs(num)   # 错：把负数变正
+        return total</pre>
+              <p class="muted">池内正解（sample#7）逻辑与 Greedy 相同，但只有 1 票，不敌 9 票「全挂」簇。</p>
+            </div>
+          </div>
+          <div class="note">
+            <strong>启示：</strong>代码 SC 若用执行签名投票，应优先「是否通过 / 通过测例数」选优（接近 BoN），
+            而不是对失败样本做多数票——失败模式高度同质时，多数票会系统性地压过稀有正解。
+          </div>
+
+          <h3>3.2 Reflexion：起点就弱，反思质量不够</h3>
+          <div class="card highlight">
+            <div class="card-title"><span class="dot purple"></span>可能原因（按重要性）</div>
+            <ol>
+              <li>
+                <strong>首次生成不是 Greedy</strong>：Reflexion initial 使用 <code>T=0.7</code> 采样，pass@1 =
+                <strong class="num">6.23%</strong>（16/257），已比 Greedy 低 6.2 pp。后续反思是在更差的起点上修，
+                即便挽救 +6 题也只到 8.56%，追不上 T=0 基线。
+              </li>
+              <li>
+                <strong>小模型反思容易「诊错治错」</strong>：反思阶段要求只写自然语言分析，但实际常复述错误假设、
+                给出错误修复方向，或夹带伪代码；带错反思再生成，常把语法或逻辑搞得更糟。
+              </li>
+              <li>
+                <strong>按需 retry 的净收益有限</strong>：241 题触发多轮尝试，仅 6 题被挽救；同时有
+                <strong>52 题</strong>从「初始语法合法」恶化为「最终语法错误」。高成本主要耗在低质量反思与重写上。
+              </li>
+              <li>
+                <strong>相对 Greedy 的覆盖损失大</strong>：Greedy 做对而 Reflexion 最终仍错的有 <strong>21 题</strong>；
+                这些题在 T=0 下本可一次解对，却因采样初始化 + 无效反思白白丢失。
+              </li>
+            </ol>
+          </div>
+
+          <table>
+            <thead>
+              <tr><th>证据项</th><th>数值</th><th>含义</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>initial → final pass@1</td>
+                <td class="num">6.23% → 8.56%</td>
+                <td>反思有小幅正收益（+6 题），但起点太低</td>
+              </tr>
+              <tr>
+                <td>相对 Greedy</td>
+                <td class="num warn">−3.9 pp</td>
+                <td>10× token 仍未找回 T=0 单路径水平</td>
+              </tr>
+              <tr>
+                <td>多轮尝试 / 挽救成功</td>
+                <td class="num">241 题 / 6 题</td>
+                <td>挽救率约 2.5%，性价比低</td>
+              </tr>
+              <tr>
+                <td>语法恶化（init ok → final bad）</td>
+                <td class="num warn">52 题</td>
+                <td>反思重写存在明显负迁移</td>
+              </tr>
+              <tr>
+                <td>Greedy 过、Reflexion 最终不过</td>
+                <td class="num">21 题</td>
+                <td>「能做对的题」被采样+反思链路丢掉</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>案例 B · task 62（求列表最小值）：Greedy 一次过，反思越修越错</h4>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span class="dot green"></span>Greedy · 通过</div>
+              <pre>def smallest_num(lst):
+    if len(lst) == 0:
+        return None
+    min_num = lst[0]
+    for num in lst:
+        if num &lt; min_num:
+            min_num = num
+    return min_num</pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot amber"></span>Reflexion initial · 2/3</div>
+              <pre>def smallest_num(list):
+    if len(list) == 1:
+        return list[0]
+    else:
+        for i in range(0, len(list)):
+            if list[i] &lt; list[i + 1]:  # 逻辑/越界隐患
+                return list[i]</pre>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="dot purple"></span>模型反思（诊断错误）</div>
+            <pre>… we need to use list comprehension …
+Also, in order for the function to work correctly
+the list should be sorted before being used.</pre>
+            <p class="muted">
+              反思把「找最小值」误诊成「需要排序 + 列表推导」，方向完全跑偏。
+              之后 retry 直接退化到无函数体的 assert 堆砌，最终 attempt 甚至写出
+              <code>def smallest_num([10, 20, 1, …])</code> 这类语法错误——典型「越反思越差」。
+            </p>
+          </div>
+
+          <h4>案例 C · task 113（判断字符串是否表示整数）：反思在错误前提上自圆其说</h4>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span class="dot green"></span>Greedy · 通过</div>
+              <pre>def check_integer(s):
+    try:
+        int(s)
+        return True
+    except ValueError:
+        return False</pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot amber"></span>Reflexion initial · 0/3</div>
+              <pre>def check_integer(num):
+    if num % 2 == 0:   # 完全跑题：在判奇偶
+        return True
+    else:
+        return False</pre>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="dot purple"></span>反思仍沿着「是否能被 2 整除」继续推理</div>
+            <pre>This function checks if a given string represents an integer…
+If the number is divisible by two, then the function returns True…
+The main issue … is that it does not handle the case
+where the number is not divisible by two.</pre>
+            <p class="muted">
+              执行反馈本已给出 TypeError（字符串不能做 <code>%</code>），但模型未正确归因，
+              而是强化了「奇偶判断」这一错误心智模型；后续 retry 变成 <code>isdigit</code> 返回 int、
+              再变成对字符逐个 hardcode——始终没有回到 Greedy 那条简单可靠的 <code>int()</code> try/except 路径。
+            </p>
+          </div>
+
+          <h4>对照：Reflexion 偶尔能修对的简单题（task 447）</h4>
+          <div class="card">
+            <div class="card-title"><span class="dot green"></span>语法级错误可修 · 立方列表</div>
+            <p>
+              initial 写出 <code>print(cube_nums([1, …, 10}))</code>（括号不匹配）→ 反思正确指出
+              <code>'}' does not match '['</code> → retry 修复后 3/3 通过。
+              说明 Reflexion 对<strong>局部、可定位的语法错误</strong>有效；对本实验里大量
+              <strong>语义理解错误 / 算法错误</strong>则帮助有限，甚至有害。
+            </p>
+          </div>
+
+          <div class="card highlight">
+            <div class="card-title"><span class="dot blue"></span>小结：为何 SC / Reflexion 这次「更不好」</div>
+            <ul>
+              <li>
+                <strong>SC</strong>：生成上界其实够高（oracle 24.9%），失败在「错误答案彼此一致 → 多数票」；
+                换 BoN 式按测试通过数选优即可兑现大部分收益。
+              </li>
+              <li>
+                <strong>Reflexion</strong>：失败在「T=0.7 弱开局 + 低质量反思」；相对 T=0 Greedy 是不平等起步，
+                且小模型口头反思的纠错能力远弱于「多采再按执行结果挑最好」的 BoN。
+              </li>
+              <li>
+                <strong>共同启示</strong>：TTS 要匹配模型能力。当前 checkpoint 上，
+                <em>用执行验证做选优（BoN）</em> 有效，<em>用模型自己投票/自己反思</em> 反而引入额外错误。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="a5-summary">
+          <h2>4. 核心结论一览</h2>
+          <div class="stat-cards">
+            <div class="stat">
+              <div class="label">最高 pass@1</div>
+              <div class="value">23.35%</div>
+              <div class="sub">Best-of-N · 60/257</div>
+            </div>
+            <div class="stat">
+              <div class="label">Greedy 基线</div>
+              <div class="value">12.45%</div>
+              <div class="sub">32/257 · 成本下界</div>
+            </div>
+            <div class="stat">
+              <div class="label">最高 syntax</div>
+              <div class="value">99.6%</div>
+              <div class="sub">Best-of-N</div>
+            </div>
+            <div class="stat">
+              <div class="label">Oracle 上界</div>
+              <div class="value">24.90%</div>
+              <div class="sub">SC pass@k · 64/257</div>
+            </div>
+            <div class="stat">
+              <div class="label">最低 Token/题</div>
+              <div class="value">278</div>
+              <div class="sub">Greedy · 1 次生成</div>
+            </div>
+            <div class="stat">
+              <div class="label">反思挽救</div>
+              <div class="value">+6 题</div>
+              <div class="sub">Reflexion 16→22</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="dot amber"></span>三句话总结</div>
+            <ol>
+              <li><strong>Best-of-N 准确率最高</strong>（23.35%），相对 Greedy 提升 +10.9 pp，syntax 达 99.6%，但全量生成成本 ≈ Greedy 的 8.2×。</li>
+              <li><strong>Greedy 基线本身已不弱</strong>（12.45%），优于 CoT greedy（10.12%）、ToT（6.23%）、SC（7.39%），说明在此 checkpoint 上 MBPP 官方 prompt + T=0 解码是强基线。</li>
+              <li><strong>Reflexion 净收益有限</strong>：相对 initial +2.3 pp（+6 题），但 initial 已用 T=0.7 弱开局；相对 Greedy 仍 −3.9 pp，且存在语法恶化风险（详见 <a href="#a5-sc-ref">§3</a>）。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div id="a5-main">
+          <h2>5. 主对比表（效果 + 成本）</h2>
+          <p>全部实验在相同 checkpoint 与 257 题全量评测下完成。按 pass@1 降序排列。</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>策略</th>
+                <th>pass@1</th>
+                <th>通过/总数</th>
+                <th>syntax</th>
+                <th>avg test pass</th>
+                <th>LLM 调用/题</th>
+                <th>Token/题</th>
+                <th>耗时/题</th>
+                <th>相对 Greedy Token</th>
+                <th>实现</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best-of-N</strong> <span class="tag-a5 other">a5</span><br><span class="muted">N=8, T=0.7, lexicographic</span></td>
+                <td class="num best">23.35%</td>
+                <td class="num">60/257</td>
+                <td class="num best">99.6%</td>
+                <td class="num">31.3%</td>
+                <td class="num">8.0</td>
+                <td class="num">2,285</td>
+                <td class="num">23.2 s</td>
+                <td class="num">8.2×</td>
+                <td class="path">a5/mbpp_eval_bon.py</td>
+              </tr>
+              <tr>
+                <td><strong>Greedy</strong> <span class="tag-a5 mine">a5_cgh</span><br><span class="muted">MBPP 官方, T=0</span></td>
+                <td class="num">12.45%</td>
+                <td class="num">32/257</td>
+                <td class="num">82.9%</td>
+                <td class="num">17.1%</td>
+                <td class="num">1.0</td>
+                <td class="num">278</td>
+                <td class="num">2.1 s</td>
+                <td class="num">1.0×</td>
+                <td class="path">a5_cgh/mbpp_eval_baseline.py</td>
+              </tr>
+              <tr>
+                <td><strong>CoT (greedy)</strong> <span class="tag-a5 mine">a5_cgh</span><br><span class="muted">结构化 Prompt, T=0</span></td>
+                <td class="num">10.12%</td>
+                <td class="num">26/257</td>
+                <td class="num">81.3%</td>
+                <td class="num">13.8%</td>
+                <td class="num">1.0</td>
+                <td class="num">379</td>
+                <td class="num">3.4 s</td>
+                <td class="num">1.4×</td>
+                <td class="path">a5_cgh/mbpp_eval_baseline.py</td>
+              </tr>
+              <tr>
+                <td><strong>Reflexion</strong> <span class="tag-a5 other">a5</span><br><span class="muted">max_retries=2, llm reflection</span></td>
+                <td class="num">8.56%</td>
+                <td class="num">22/257</td>
+                <td class="num">69.3%</td>
+                <td class="num">9.5%</td>
+                <td class="num">4.7</td>
+                <td class="num">2,773</td>
+                <td class="num">15.6 s</td>
+                <td class="num">10.0×</td>
+                <td class="path">a5/mbpp_eval_reflexion.py</td>
+              </tr>
+              <tr>
+                <td><strong>Self-Consistency</strong> <span class="tag-a5 other">a5</span><br><span class="muted">K=10, execution_signature</span></td>
+                <td class="num">7.39%</td>
+                <td class="num">19/257</td>
+                <td class="num">85.6%</td>
+                <td class="num">9.7%</td>
+                <td class="num">10.0</td>
+                <td class="num">2,830</td>
+                <td class="num">28.1 s</td>
+                <td class="num">10.2×</td>
+                <td class="path">a5/mbpp_eval_sc.py</td>
+              </tr>
+              <tr>
+                <td><strong>Tree of Thoughts</strong> <span class="tag-a5 mine">a5_cgh</span><br><span class="muted">BF=3, BW=2, D=2</span></td>
+                <td class="num">6.23%</td>
+                <td class="num">16/257</td>
+                <td class="num warn">98.4%</td>
+                <td class="num">11.1%</td>
+                <td class="num">9.0</td>
+                <td class="num">4,681</td>
+                <td class="num">26.1 s</td>
+                <td class="num">16.8×</td>
+                <td class="path">a5_cgh/mbpp_eval_tot.py</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>pass@1 可视化（相对 Greedy 基线 12.45%）</h3>
+          <table>
+            <thead><tr><th>策略</th><th>pass@1</th><th>相对 Greedy</th><th>图示</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Best-of-N</td><td class="num best">23.35%</td><td class="num best">+10.9 pp</td>
+                <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill green" style="width:100%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td>Greedy</td><td class="num">12.45%</td><td class="num">基线</td>
+                <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:53%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td>CoT</td><td class="num">10.12%</td><td class="num warn">−2.3 pp</td>
+                <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:43%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td>Reflexion</td><td class="num">8.56%</td><td class="num warn">−3.9 pp</td>
+                <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:37%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td>Self-Consistency</td><td class="num">7.39%</td><td class="num warn">−5.1 pp</td>
+                <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:32%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td>ToT</td><td class="num">6.23%</td><td class="num warn">−6.2 pp</td>
+                <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:27%"></div></div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="a5-oracle">
+          <h2>6. Oracle 上界与选优 gap</h2>
+          <p>多采样/搜索策略的 pass@k（oracle）反映「生成池里有没有正确答案」，pass@1 与 pass@k 的 gap 反映选优策略的损失。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>策略</th>
+                <th>pass@1（选优后）</th>
+                <th>pass@k / pass@n（oracle）</th>
+                <th>Oracle gap</th>
+                <th>解读</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Self-Consistency</td>
+                <td class="num">7.39%</td>
+                <td class="num best">24.90% (64/257)</td>
+                <td class="num warn">17.5 pp</td>
+                <td>10 条路径中有 64 题存在正确解，但投票仅选出 19 题 → 选优损失大</td>
+              </tr>
+              <tr>
+                <td>Best-of-N</td>
+                <td class="num best">23.35%</td>
+                <td class="num">23.35% (60/257)</td>
+                <td class="num best">0 pp</td>
+                <td>8 候选中最好的即为最终答案，无 oracle gap</td>
+              </tr>
+              <tr>
+                <td>ToT</td>
+                <td class="num">6.23%</td>
+                <td class="num">6.23% (16/257)</td>
+                <td class="num best">0 pp</td>
+                <td>beam 选优无损失；瓶颈在搜索/generation 而非 rerank</td>
+              </tr>
+              <tr>
+                <td>Reflexion</td>
+                <td class="num">8.56%</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td>initial 6.23% → final 8.56%，6 题被反思挽救（+2.3 pp）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="a5-phase">
+          <h2>7. 分阶段成本分解</h2>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span class="dot cyan"></span>ToT 两阶段（a5_cgh）</div>
+              <table>
+                <thead><tr><th>阶段</th><th>调用次数</th><th>Token</th><th>耗时 (s)</th></tr></thead>
+                <tbody>
+                  <tr><td>thought（计划生成）</td><td class="num">771</td><td class="num">307,910</td><td class="num">1,945</td></tr>
+                  <tr><td>code（代码展开）</td><td class="num">1,542</td><td class="num">895,149</td><td class="num">4,429</td></tr>
+                  <tr><td>final_answer 统计</td><td class="num">257</td><td class="num">145,275</td><td>—</td></tr>
+                  <tr style="font-weight:600"><td>合计</td><td class="num">2,313</td><td class="num">1,203,059</td><td class="num">6,701</td></tr>
+                </tbody>
+              </table>
+              <p class="muted">syntax 98.4% 来自 thought→code 两阶段分离；pass@1 仅 6.23% 说明计划质量是瓶颈。</p>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="dot purple"></span>Reflexion 三阶段（a5）</div>
+              <table>
+                <thead><tr><th>阶段</th><th>调用次数</th><th>Token</th><th>耗时 (s)</th></tr></thead>
+                <tbody>
+                  <tr><td>initial（首次生成）</td><td class="num">257</td><td class="num">72,805</td><td class="num">548</td></tr>
+                  <tr><td>reflection（失败反思）</td><td class="num">477</td><td class="num">307,425</td><td class="num">1,227</td></tr>
+                  <tr><td>retry（带反思重生成）</td><td class="num">477</td><td class="num">332,457</td><td class="num">2,056</td></tr>
+                  <tr style="font-weight:600"><td>合计</td><td class="num">1,211</td><td class="num">712,687</td><td class="num">4,011</td></tr>
+                </tbody>
+              </table>
+              <p class="muted">仅失败题触发 reflection + retry；initial 用 T=0.7 采样（非 greedy），故 initial pass@1 = 6.23% ≠ Greedy 12.45%。</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="dot amber"></span>Best-of-N Token 浪费率（a5）</div>
+            <table>
+              <thead><tr><th>类别</th><th>Token 合计</th><th>avg / task</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>全量生成（8×257）</td><td class="num">587,194</td><td class="num">2,285</td><td>所有候选路径 token 总和</td></tr>
+                <tr><td>选中答案（effective serving）</td><td class="num">70,087</td><td class="num">273</td><td>若部署时只保留最优候选</td></tr>
+                <tr><td>浪费比例</td><td class="num warn">88.1%</td><td>—</td><td>output waste ratio = 88.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="a5-tradeoff">
+          <h2>8. 性价比分析</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>策略</th>
+                <th>pass@1 提升 vs Greedy</th>
+                <th>Token 倍数 vs Greedy</th>
+                <th>耗时倍数 vs Greedy</th>
+                <th>pass@1 增益 / Token 倍数</th>
+                <th>推荐场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best-of-N</strong></td>
+                <td class="num best">+10.9 pp</td>
+                <td class="num">8.2×</td>
+                <td class="num">11.0×</td>
+                <td class="num best">1.33 pp/×</td>
+                <td>准确率优先，可接受 8× 生成成本</td>
+              </tr>
+              <tr>
+                <td><strong>Reflexion</strong></td>
+                <td class="num warn">−3.9 pp*</td>
+                <td class="num">10.0×</td>
+                <td class="num">7.3×</td>
+                <td class="num">—</td>
+                <td>失败题按需反思；*initial 非 greedy 口径</td>
+              </tr>
+              <tr>
+                <td><strong>Self-Consistency</strong></td>
+                <td class="num warn">−5.1 pp</td>
+                <td class="num">10.2×</td>
+                <td class="num">13.2×</td>
+                <td class="num warn">负收益</td>
+                <td>oracle 24.9% 说明采样有效但投票策略需优化</td>
+              </tr>
+              <tr>
+                <td><strong>ToT</strong></td>
+                <td class="num warn">−6.2 pp</td>
+                <td class="num">16.8×</td>
+                <td class="num">12.3×</td>
+                <td class="num warn">负收益</td>
+                <td>syntax 98.4% 高，适合语法约束场景；pass@1 需改进 thought 质量</td>
+              </tr>
+              <tr>
+                <td><strong>CoT</strong></td>
+                <td class="num warn">−2.3 pp</td>
+                <td class="num">1.4×</td>
+                <td class="num">1.6×</td>
+                <td class="num warn">负收益</td>
+                <td>此 checkpoint 上 CoT 结构化 prompt 未带来增益</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="card highlight">
+            <div class="card-title"><span class="dot green"></span>选型建议</div>
+            <ul>
+              <li><strong>成本下界 / 快速基线</strong> → Greedy（278 tokens, 2.1 s, 12.45%）</li>
+              <li><strong>最高准确率</strong> → Best-of-N（23.35%，8× token）</li>
+              <li><strong>高 syntax + 结构化搜索</strong> → ToT（98.4% syntax，16.8× token）</li>
+              <li><strong>失败自愈 / 按需额外调用</strong> → Reflexion（+6 题挽救，10× token）</li>
+              <li><strong>采样 + 投票（需优化选优）</strong> → SC（oracle 24.9% ≫ pass@1 7.4%）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="a5-ownership">
+          <h2>9. 模块归属</h2>
+          <table>
+            <thead><tr><th>策略</th><th>负责人</th><th>代码目录</th><th>产物目录</th></tr></thead>
+            <tbody>
+              <tr><td>Greedy 基线</td><td>本人 (a5_cgh)</td><td class="path">a5_cgh/mbpp_eval_baseline.py</td><td class="path">a5_cgh/outputs/eval_greedy/</td></tr>
+              <tr><td>CoT 基线</td><td>本人 (a5_cgh)</td><td class="path">a5_cgh/mbpp_eval_baseline.py</td><td class="path">a5_cgh/outputs/eval_cot/</td></tr>
+              <tr><td>Tree of Thoughts</td><td>本人 (a5_cgh)</td><td class="path">a5_cgh/mbpp_eval_tot.py</td><td class="path">a5_cgh/outputs/eval_tot/</td></tr>
+              <tr><td>Self-Consistency</td><td>组内其他同学</td><td class="path">a5/mbpp_eval_sc.py</td><td class="path">a5/outputs/eval_sc/</td></tr>
+              <tr><td>Best-of-N</td><td>组内其他同学</td><td class="path">a5/mbpp_eval_bon.py</td><td class="path">a5/outputs/eval_bon/</td></tr>
+              <tr><td>Reflexion</td><td>组内其他同学</td><td class="path">a5/mbpp_eval_reflexion.py</td><td class="path">a5/outputs/eval_reflexion/</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="a5-artifacts">
+          <h2>10. 产物路径（可复现）</h2>
+          <table>
+            <thead><tr><th>策略</th><th>metrics JSON</th><th>逐题结果</th><th>Token / Timing</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Greedy</td>
+                <td class="path">a5_cgh/outputs/eval_greedy/mbpp_metrics_greedy.json</td>
+                <td class="path">mbpp_cases_greedy.jsonl</td>
+                <td class="path">token_cost.json · timing.json</td>
+              </tr>
+              <tr>
+                <td>CoT</td>
+                <td class="path">a5_cgh/outputs/eval_cot/mbpp_metrics_cot.json</td>
+                <td class="path">mbpp_cases_cot.jsonl</td>
+                <td class="path">token_cost.json · timing.json</td>
+              </tr>
+              <tr>
+                <td>ToT</td>
+                <td class="path">a5_cgh/outputs/eval_tot/mbpp_metrics_tot.json</td>
+                <td class="path">mbpp_cases_tot.jsonl · mbpp_nodes_tot.jsonl</td>
+                <td class="path">token_cost.json · timing.json</td>
+              </tr>
+              <tr>
+                <td>Self-Consistency</td>
+                <td class="path">a5/outputs/eval_sc/mbpp_metrics_sc.json</td>
+                <td class="path">mbpp_cases_sc.jsonl</td>
+                <td class="path">token_cost.json · inference_timing.json</td>
+              </tr>
+              <tr>
+                <td>Best-of-N</td>
+                <td class="path">a5/outputs/eval_bon/mbpp_metrics_bon.json</td>
+                <td class="path">mbpp_cases_bon.jsonl</td>
+                <td class="path">token_cost.json · inference_timing.json</td>
+              </tr>
+              <tr>
+                <td>Reflexion</td>
+                <td class="path">a5/outputs/eval_reflexion/mbpp_metrics_reflexion.json</td>
+                <td class="path">mbpp_cases_reflexion.jsonl</td>
+                <td class="path">token_cost.json · timing.json</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>复现命令（Greedy 基线 · 不占用 GPU 时可单独跑 smoke）</h3>
+          <pre>cd /root/siton-tmp/assignment_A
+
+# Greedy / CoT / ToT（本人负责）
+bash a5_cgh/scripts/eval_greedy.sh
+bash a5_cgh/scripts/eval_cot.sh
+bash a5_cgh/scripts/eval_tot.sh
+
+# SC / BoN / Reflexion（组内其他同学）
+bash a5/scripts/eval_sc.sh
+bash a5/scripts/eval_bon.sh
+bash a5/scripts/eval_reflexion.sh</pre>
+        </div>
+
+        <div id="a5-best">
+          <h2>11. 当前最优结果（ORPO@400 + Best-of-N）</h2>
+          <p>
+            上文 §1–§10 为 <strong>PPO checkpoint-1304</strong> 上的 TTS 策略横向对比（统一 checkpoint 可比性实验）。
+            若将底座模型换为全模型总览中的最优 checkpoint，并在相同 Best-of-N 配置下重评，则得到目前项目的<strong>最好效果</strong>：
+          </p>
+
+          <div class="card highlight">
+            <div class="card-title"><span class="dot green"></span>最优组合</div>
+            <ul>
+              <li><strong>底座模型</strong>：<code class="path">/root/siton-tmp/assignment_A/dpo/outputs/train_lora_orpo_full/checkpoint-400</code></li>
+              <li><strong>推理策略</strong>：Best-of-N（N=8, T=0.7, lexicographic rerank）</li>
+              <li><strong>产物目录</strong>：<code class="path">a5/outputs/eval_bon_v2/</code></li>
+            </ul>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>指标</th>
+                <th>ORPO@400 Greedy</th>
+                <th>ORPO@400 + Best-of-N</th>
+                <th>相对 Greedy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>pass@1</td>
+                <td class="num">13.62%（35/257）</td>
+                <td class="num best">29.96%（77/257）</td>
+                <td class="num best">+16.3 pp</td>
+              </tr>
+              <tr>
+                <td>syntax pass rate</td>
+                <td class="num">81.3%</td>
+                <td class="num best">99.6%</td>
+                <td class="num best">+18.3 pp</td>
+              </tr>
+              <tr>
+                <td>avg test pass rate</td>
+                <td class="num">14.7%</td>
+                <td class="num">35.3%</td>
+                <td class="num best">+20.6 pp</td>
+              </tr>
+              <tr>
+                <td>Token / 题（全量 8× 生成）</td>
+                <td class="num">278</td>
+                <td class="num">2,283</td>
+                <td class="num">8.2×</td>
+              </tr>
+              <tr>
+                <td>耗时 / 题</td>
+                <td class="num">—</td>
+                <td class="num">18.5 s</td>
+                <td class="num">—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            <strong>说明：</strong>ORPO@400 单路径 Greedy 来自
+            <code>dpo/outputs/eval_lora_orpo_full/checkpoint_400/mbpp_metrics.json</code>；
+            Best-of-N 来自 <code>a5/outputs/eval_bon_v2/mbpp_metrics_bon.json</code>。
+            后者相对上文 PPO-1304 上的 BoN（23.35%）再提升 <strong>+6.6 pp</strong>，为当前已知最高 MBPP pass@1。
+            SC/Reflexion 弱于 Greedy 的机制分析见 <a href="#a5-sc-ref">§3</a>。
+          </div>
+
+          <h3>产物路径</h3>
+          <table>
+            <thead><tr><th>类型</th><th>路径</th></tr></thead>
+            <tbody>
+              <tr><td>Greedy 基线 metrics</td><td class="path">dpo/outputs/eval_lora_orpo_full/checkpoint_400/mbpp_metrics.json</td></tr>
+              <tr><td>Best-of-N metrics</td><td class="path">a5/outputs/eval_bon_v2/mbpp_metrics_bon.json</td></tr>
+              <tr><td>Best-of-N 逐题结果</td><td class="path">a5/outputs/eval_bon_v2/mbpp_cases_bon.jsonl</td></tr>
+              <tr><td>Token / Timing</td><td class="path">a5/outputs/eval_bon_v2/token_cost.json · inference_timing.json</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="footer-note" style="margin-top:2rem">
+          原始文件：<code>a5_cgh/a5_tts_cmp.html</code> ·
+          数据来源：PPO checkpoint-1304 · MBPP sanitized test 257 题 · 2026-07-13 ·
+          Greedy pass@1 = 12.45% · Best-of-N pass@1 = 23.35% · SC oracle pass@k = 24.90% ·
+          <strong>当前最优：ORPO@400 + BoN = 29.96%（见 §11）</strong>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=20260714-sc-ref-cases"></script>
+</body>
+</html>

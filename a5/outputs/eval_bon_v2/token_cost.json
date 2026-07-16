@@ -1,0 +1,68 @@
+{
+  "method": "best_of_n",
+  "num_tasks": 257,
+  "num_samples_per_task": 8,
+  "num_generations": 2056,
+  "generation": {
+    "num_items": 257,
+    "num_generations": 2056,
+    "input_tokens": 306232,
+    "output_tokens": 280469,
+    "total_tokens": 586701,
+    "avg_input_tokens_per_item": 1191.5642023346304,
+    "avg_output_tokens_per_item": 1091.31906614786,
+    "avg_total_tokens_per_item": 2282.88326848249,
+    "avg_input_tokens_per_generation": 148.9455252918288,
+    "avg_output_tokens_per_generation": 136.4148832684825,
+    "avg_total_tokens_per_generation": 285.36040856031127
+  },
+  "per_task_avg_generation": {
+    "input_tokens": 1191.5642023346304,
+    "output_tokens": 1091.31906614786,
+    "total_tokens": 2282.88326848249,
+    "avg_input_tokens_per_generation": 148.9455252918288,
+    "avg_output_tokens_per_generation": 136.4148832684825,
+    "avg_total_tokens_per_generation": 285.36040856031127
+  },
+  "selected": {
+    "num_tasks": 257,
+    "input_tokens": 38279,
+    "output_tokens": 31147,
+    "total_tokens": 69426,
+    "avg_input_tokens_per_task": 148.9455252918288,
+    "avg_output_tokens_per_task": 121.19455252918289,
+    "avg_total_tokens_per_task": 270.1400778210117
+  },
+  "wasted": {
+    "input_tokens": 267953,
+    "output_tokens": 249322,
+    "total_tokens": 517275,
+    "output_waste_ratio": 0.8889467285154509,
+    "total_waste_ratio": 0.8816671524336928
+  },
+  "greedy": null,
+  "per_task_avg_greedy": null,
+  "multi_sample_over_greedy_total_ratio": null,
+  "multi_sample_over_greedy_per_task_ratio": null,
+  "estimated_cost_usd": null,
+  "note": "generation counts every sampled path; the same prompt is encoded once per sample, so input_tokens scales with num_samples. selected counts only the reranked answer per task and is the effective serving cost if you discard non-winning candidates.",
+  "sc": {
+    "num_generations": 2056,
+    "input_tokens": 306232,
+    "output_tokens": 280469,
+    "total_tokens": 586701,
+    "avg_input_tokens_per_generation": 148.9455252918288,
+    "avg_output_tokens_per_generation": 136.4148832684825,
+    "avg_total_tokens_per_generation": 285.36040856031127
+  },
+  "per_task_avg_sc": {
+    "input_tokens": 1191.5642023346304,
+    "output_tokens": 1091.31906614786,
+    "total_tokens": 2282.88326848249,
+    "avg_input_tokens_per_generation": 148.9455252918288,
+    "avg_output_tokens_per_generation": 136.4148832684825,
+    "avg_total_tokens_per_generation": 285.36040856031127
+  },
+  "sc_over_greedy_total_ratio": null,
+  "sc_over_greedy_per_task_ratio": null
+}

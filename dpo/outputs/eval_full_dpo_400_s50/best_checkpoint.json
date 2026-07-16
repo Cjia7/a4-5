@@ -1,0 +1,20 @@
+{
+  "run_name": "train_full_dpo_full",
+  "metric": "pass_at_1",
+  "best_checkpoint": "dpo/outputs/train_full_dpo_400_s50/checkpoint-50",
+  "best_name": "checkpoint_50",
+  "best_score": 0.042801556420233464,
+  "train_output_dir": "dpo/outputs/train_full_dpo_400_s50",
+  "eval_root": "dpo/outputs/eval_full_dpo_400_s50",
+  "best_metrics": {
+    "name": "checkpoint_50",
+    "model_path": "dpo/outputs/train_full_dpo_400_s50/checkpoint-50",
+    "pass_at_1": 0.042801556420233464,
+    "syntax_pass_rate": 0.8249027237354085,
+    "avg_test_pass_rate": 0.055412371134020616,
+    "passed_tasks": 11,
+    "num_tasks": 257,
+    "status": "ok",
+    "kept": 1
+  }
+}

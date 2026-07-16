@@ -1,0 +1,79 @@
+{
+  "full": {
+    "gpu": {
+      "samples": 2245,
+      "mean": 17503.0,
+      "median": 17535.0,
+      "max": 17535,
+      "min": 0,
+      "p95": 17535,
+      "util_mean": 18.1,
+      "util_median": 18.0
+    },
+    "train": {
+      "train_runtime_s": 1339.0,
+      "train_runtime_hms": "0:22:19",
+      "samples_per_sec": null,
+      "steps_per_sec": null,
+      "train_loss": 0.1337,
+      "note": "elapsed_to_checkpoint_400_from_trainer_log"
+    },
+    "step_time": {
+      "count": 400,
+      "mean_s_per_it": 3.35,
+      "median_s_per_it": 3.35
+    },
+    "mbpp": {
+      "pass_at_1": 0.03501945525291829,
+      "syntax_pass_rate": 0.7937743190661478,
+      "avg_test_pass_rate": 0.04381443298969072,
+      "passed_tasks": 9,
+      "passed_tests": 34,
+      "checkpoint": "checkpoint-400",
+      "eval_path": "dpo/outputs/eval_full_dpo_full/checkpoint_400/mbpp_metrics.json"
+    },
+    "loss_start": 0.6931,
+    "loss_end": 0.1337,
+    "acc_end": 0.925
+  },
+  "lora": {
+    "gpu": {
+      "samples": 1263,
+      "mean": 11757.0,
+      "median": 11335.0,
+      "max": 16745,
+      "steady_peak": 14947,
+      "min": 0,
+      "p95": 14947,
+      "util_mean": 17.4,
+      "util_median": 17.0
+    },
+    "train": {
+      "train_runtime_s": 1539.0,
+      "train_runtime_hms": "0:25:39",
+      "samples_per_sec": null,
+      "steps_per_sec": null,
+      "train_loss": 0.5855,
+      "note": "elapsed_to_checkpoint_400_from_trainer_log"
+    },
+    "step_time": {
+      "count": 400,
+      "mean_s_per_it": 3.85,
+      "median_s_per_it": 3.85
+    },
+    "mbpp": {
+      "pass_at_1": 0.12062256809338522,
+      "syntax_pass_rate": 0.8793774319066148,
+      "avg_test_pass_rate": 0.14432989690721648,
+      "passed_tasks": 31,
+      "passed_tests": 112,
+      "checkpoint": "checkpoint-400",
+      "eval_path": "dpo/outputs/eval_lora_dpo_full/checkpoint_400/mbpp_metrics.json"
+    },
+    "loss_start": 0.6933,
+    "loss_end": 0.5855,
+    "acc_end": 0.8
+  },
+  "revision": "2026-07-14 eval_*_full checkpoint-400 early stop",
+  "sft_reference_pass_at_1": 0.11673151750972763
+}

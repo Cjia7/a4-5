@@ -1,0 +1,7 @@
+{
+  "algorithm": "grpo",
+  "steps": 2,
+  "elapsed_sec": 32.84,
+  "avg_reward": 0.325,
+  "output_dir": "rl/outputs/train_lora_grpo_smoke"
+}

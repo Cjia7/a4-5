@@ -1,0 +1,170 @@
+{
+  "benchmark": "MBPP",
+  "method": "best_of_n",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "/root/siton-tmp/assignment_A/dpo/outputs/eval_lora_orpo_full/checkpoint_400",
+  "samples_path": "a5/outputs/eval_bon_v2/mbpp_samples.jsonl",
+  "num_tasks": 257,
+  "num_samples": 8,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "rerank_strategy": "lexicographic",
+  "verifier_weights": {
+    "format": 0.1,
+    "syntax": 0.15,
+    "func_name": 0.15,
+    "tests": 0.6
+  },
+  "pass_at_1_bon": 0.29961089494163423,
+  "pass_at_n": 0.29961089494163423,
+  "syntax_pass_rate_bon": 0.9961089494163424,
+  "format_pass_rate_bon": 1.0,
+  "avg_test_pass_rate_bon": 0.35309278350515466,
+  "avg_verifier_score_bon": 0.6296498054474732,
+  "passed_tasks_bon": 77,
+  "passed_tasks_at_n": 77,
+  "total_tests": 776,
+  "passed_tests_bon": 274,
+  "rerank": {
+    "avg_num_passed_candidates": 0.7159533073929961,
+    "avg_selected_verifier_score": 0.6296498054474732,
+    "avg_best_verifier_score": 0.6296498054474732,
+    "oracle_pass_rate": 0.29961089494163423,
+    "num_samples": 8.0
+  },
+  "prompt": {
+    "mode": "zero_shot",
+    "example_task_ids": [
+      2,
+      3,
+      4
+    ]
+  },
+  "execution_note": "Best-of-N samples multiple completions per task, scores each candidate with syntax / tests / format / verifier reward, then reranks to one answer.",
+  "token_cost": {
+    "method": "best_of_n",
+    "num_tasks": 257,
+    "num_samples_per_task": 8,
+    "num_generations": 2056,
+    "generation": {
+      "num_items": 257,
+      "num_generations": 2056,
+      "input_tokens": 306232,
+      "output_tokens": 280469,
+      "total_tokens": 586701,
+      "avg_input_tokens_per_item": 1191.5642023346304,
+      "avg_output_tokens_per_item": 1091.31906614786,
+      "avg_total_tokens_per_item": 2282.88326848249,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 136.4148832684825,
+      "avg_total_tokens_per_generation": 285.36040856031127
+    },
+    "per_task_avg_generation": {
+      "input_tokens": 1191.5642023346304,
+      "output_tokens": 1091.31906614786,
+      "total_tokens": 2282.88326848249,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 136.4148832684825,
+      "avg_total_tokens_per_generation": 285.36040856031127
+    },
+    "selected": {
+      "num_tasks": 257,
+      "input_tokens": 38279,
+      "output_tokens": 31147,
+      "total_tokens": 69426,
+      "avg_input_tokens_per_task": 148.9455252918288,
+      "avg_output_tokens_per_task": 121.19455252918289,
+      "avg_total_tokens_per_task": 270.1400778210117
+    },
+    "wasted": {
+      "input_tokens": 267953,
+      "output_tokens": 249322,
+      "total_tokens": 517275,
+      "output_waste_ratio": 0.8889467285154509,
+      "total_waste_ratio": 0.8816671524336928
+    },
+    "greedy": null,
+    "per_task_avg_greedy": null,
+    "multi_sample_over_greedy_total_ratio": null,
+    "multi_sample_over_greedy_per_task_ratio": null,
+    "estimated_cost_usd": null,
+    "note": "generation counts every sampled path; the same prompt is encoded once per sample, so input_tokens scales with num_samples. selected counts only the reranked answer per task and is the effective serving cost if you discard non-winning candidates.",
+    "sc": {
+      "num_generations": 2056,
+      "input_tokens": 306232,
+      "output_tokens": 280469,
+      "total_tokens": 586701,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 136.4148832684825,
+      "avg_total_tokens_per_generation": 285.36040856031127
+    },
+    "per_task_avg_sc": {
+      "input_tokens": 1191.5642023346304,
+      "output_tokens": 1091.31906614786,
+      "total_tokens": 2282.88326848249,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 136.4148832684825,
+      "avg_total_tokens_per_generation": 285.36040856031127
+    },
+    "sc_over_greedy_total_ratio": null,
+    "sc_over_greedy_per_task_ratio": null
+  },
+  "inference_timing": {
+    "method": "best_of_n",
+    "num_tasks": 257,
+    "num_samples_per_task": 8,
+    "skipped_generation": false,
+    "model_load_seconds": 8.371,
+    "generation": {
+      "seconds": 3957.728,
+      "num_generations": 2056,
+      "seconds_per_generation": 1.925
+    },
+    "scoring_seconds": 781.018,
+    "num_scored_candidates": 2056,
+    "seconds_per_scored_candidate": 0.38,
+    "rerank_seconds": 0.006,
+    "aggregation_seconds": 0.006,
+    "sample_execution_seconds": 781.018,
+    "tokenizer_attach_seconds": 0.0,
+    "greedy_generation": {
+      "seconds": 0.0,
+      "num_generations": 0,
+      "seconds_per_generation": 0.0
+    },
+    "greedy_scoring_seconds": 0.0,
+    "core_inference_seconds": 4738.752,
+    "total_seconds": 4754.964,
+    "seconds_per_task": 18.502,
+    "wall_clock_seconds": 4754.964,
+    "phases": {
+      "model_load": {
+        "seconds": 8.371,
+        "num_items": 1,
+        "seconds_per_item": 8.371
+      },
+      "generation": {
+        "seconds": 3957.728,
+        "num_items": 2056,
+        "seconds_per_item": 1.925
+      },
+      "scoring": {
+        "seconds": 781.018,
+        "num_items": 2056,
+        "seconds_per_item": 0.38
+      },
+      "rerank": {
+        "seconds": 0.006,
+        "num_items": 257,
+        "seconds_per_item": 0.0
+      },
+      "tokenizer_attach": {
+        "seconds": 0.0,
+        "num_items": 1,
+        "seconds_per_item": 0.0
+      }
+    },
+    "note": "generation.seconds counts only model.generate() calls. scoring_seconds covers verifier/test execution over all candidates. total_seconds = model_load + generation + scoring + rerank (+ greedy if enabled)."
+  }
+}

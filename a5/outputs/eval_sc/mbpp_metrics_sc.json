@@ -1,0 +1,146 @@
+{
+  "benchmark": "MBPP",
+  "method": "self_consistency",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "/root/siton-tmp/assignment_A/rl/outputs/train_lora_ppo_full/checkpoint-1304",
+  "samples_path": "a5/outputs/eval_sc/mbpp_samples.jsonl",
+  "num_tasks": 257,
+  "num_samples": 10,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "sc_strategy": "execution_signature",
+  "pass_at_1_sc": 0.07392996108949416,
+  "pass_at_k": 0.2490272373540856,
+  "syntax_pass_rate_sc": 0.8560311284046692,
+  "avg_test_pass_rate_sc": 0.09664948453608248,
+  "passed_tasks_sc": 19,
+  "passed_tasks_at_k": 64,
+  "total_tests": 776,
+  "passed_tests_sc": 75,
+  "consistency": {
+    "avg_cluster_size": 7.214007782101167,
+    "avg_num_clusters": 2.330739299610895,
+    "avg_majority_ratio": 0.7214007782101166
+  },
+  "prompt": {
+    "mode": "zero_shot",
+    "example_task_ids": [
+      2,
+      3,
+      4
+    ]
+  },
+  "execution_note": "Self-Consistency samples multiple completions per task, aggregates them, then executes only the selected answer for pass@1_sc.",
+  "token_cost": {
+    "method": "self_consistency",
+    "num_tasks": 257,
+    "num_samples_per_task": 10,
+    "num_generations": 2570,
+    "generation": {
+      "num_items": 257,
+      "num_generations": 2570,
+      "input_tokens": 382790,
+      "output_tokens": 344550,
+      "total_tokens": 727340,
+      "avg_input_tokens_per_item": 1489.455252918288,
+      "avg_output_tokens_per_item": 1340.6614785992217,
+      "avg_total_tokens_per_item": 2830.11673151751,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 134.06614785992218,
+      "avg_total_tokens_per_generation": 283.011673151751
+    },
+    "per_task_avg_generation": {
+      "input_tokens": 1489.455252918288,
+      "output_tokens": 1340.6614785992217,
+      "total_tokens": 2830.11673151751,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 134.06614785992218,
+      "avg_total_tokens_per_generation": 283.011673151751
+    },
+    "selected": null,
+    "wasted": null,
+    "greedy": null,
+    "per_task_avg_greedy": null,
+    "multi_sample_over_greedy_total_ratio": null,
+    "multi_sample_over_greedy_per_task_ratio": null,
+    "estimated_cost_usd": null,
+    "note": "generation counts every sampled path; the same prompt is encoded once per sample, so input_tokens scales with num_samples. selected counts only the reranked answer per task and is the effective serving cost if you discard non-winning candidates.",
+    "sc": {
+      "num_generations": 2570,
+      "input_tokens": 382790,
+      "output_tokens": 344550,
+      "total_tokens": 727340,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 134.06614785992218,
+      "avg_total_tokens_per_generation": 283.011673151751
+    },
+    "per_task_avg_sc": {
+      "input_tokens": 1489.455252918288,
+      "output_tokens": 1340.6614785992217,
+      "total_tokens": 2830.11673151751,
+      "avg_input_tokens_per_generation": 148.9455252918288,
+      "avg_output_tokens_per_generation": 134.06614785992218,
+      "avg_total_tokens_per_generation": 283.011673151751
+    },
+    "sc_over_greedy_total_ratio": null,
+    "sc_over_greedy_per_task_ratio": null
+  },
+  "inference_timing": {
+    "method": "self_consistency",
+    "num_tasks": 257,
+    "num_samples_per_task": 10,
+    "skipped_generation": false,
+    "model_load_seconds": 8.557,
+    "generation": {
+      "seconds": 6418.913,
+      "num_generations": 2570,
+      "seconds_per_generation": 2.498
+    },
+    "scoring_seconds": 772.617,
+    "num_scored_candidates": 2570,
+    "seconds_per_scored_candidate": 0.301,
+    "rerank_seconds": 0.009,
+    "aggregation_seconds": 0.009,
+    "sample_execution_seconds": 772.617,
+    "tokenizer_attach_seconds": 0.0,
+    "greedy_generation": {
+      "seconds": 0.0,
+      "num_generations": 0,
+      "seconds_per_generation": 0.0
+    },
+    "greedy_scoring_seconds": 0.0,
+    "core_inference_seconds": 7191.539,
+    "total_seconds": 7212.817,
+    "seconds_per_task": 28.065,
+    "wall_clock_seconds": 7212.817,
+    "phases": {
+      "model_load": {
+        "seconds": 8.557,
+        "num_items": 1,
+        "seconds_per_item": 8.557
+      },
+      "generation": {
+        "seconds": 6418.913,
+        "num_items": 2570,
+        "seconds_per_item": 2.498
+      },
+      "scoring": {
+        "seconds": 772.617,
+        "num_items": 2570,
+        "seconds_per_item": 0.301
+      },
+      "rerank": {
+        "seconds": 0.009,
+        "num_items": 257,
+        "seconds_per_item": 0.0
+      },
+      "tokenizer_attach": {
+        "seconds": 0.0,
+        "num_items": 1,
+        "seconds_per_item": 0.0
+      }
+    },
+    "note": "generation.seconds counts only model.generate() calls. scoring_seconds covers verifier/test execution over all candidates. total_seconds = model_load + generation + scoring + rerank (+ greedy if enabled)."
+  }
+}

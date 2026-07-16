@@ -1,0 +1,557 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 76/290 [00:00<00:00, 447.56it/s]Loading weights:  53%|█████▎    | 154/290 [00:00<00:00, 599.16it/s]Loading weights:  79%|███████▉  | 230/290 [00:00<00:00, 662.24it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 745.90it/s]
+{"event": "train_start", "max_steps": 489, "num_prompts": 163, "temperature": 0.2, "kl_coef": 0.1, "output_dir": "rl/outputs/train_lora_ppo_v2"}
+[step 1/489] reward=0.250 loss=0.691 elapsed=0.1m eta=1.0h
+[step 2/489] reward=0.250 loss=1.337 elapsed=0.2m eta=1.0h
+[step 3/489] reward=0.100 loss=1.314 elapsed=0.4m eta=1.0h
+[step 4/489] reward=0.250 loss=0.720 elapsed=0.7m eta=1.4h
+[step 5/489] reward=0.250 loss=1.027 elapsed=1.0m eta=1.6h
+[step 6/489] reward=0.100 loss=1.557 elapsed=1.0m eta=1.4h
+[step 7/489] reward=0.250 loss=1.109 elapsed=1.1m eta=1.2h
+[step 8/489] reward=0.250 loss=1.147 elapsed=1.2m eta=1.2h
+[step 9/489] reward=0.100 loss=1.240 elapsed=1.5m eta=1.3h
+[step 10/489] reward=0.250 loss=0.895 elapsed=1.7m eta=1.3h
+{"loss": 0.8952755928039551, "pg_loss": -0.24998973309993744, "vf_loss": 6.976491689682007, "kl": -0.00021649121117661707, "reward": 0.25, "step": 10}
+[step 11/489] reward=0.250 loss=0.835 elapsed=1.8m eta=1.3h
+[step 12/489] reward=0.250 loss=1.459 elapsed=1.9m eta=1.3h
+[step 13/489] reward=0.250 loss=1.000 elapsed=2.5m eta=1.6h
+[step 14/489] reward=0.250 loss=1.040 elapsed=2.8m eta=1.6h
+[step 15/489] reward=0.250 loss=1.449 elapsed=2.9m eta=1.5h
+[step 16/489] reward=0.250 loss=1.142 elapsed=3.2m eta=1.6h
+[step 17/489] reward=0.250 loss=0.731 elapsed=3.3m eta=1.5h
+[step 18/489] reward=0.100 loss=1.270 elapsed=3.5m eta=1.5h
+[step 19/489] reward=0.250 loss=1.105 elapsed=3.6m eta=1.5h
+[step 20/489] reward=0.100 loss=1.163 elapsed=3.8m eta=1.5h
+{"loss": 1.1634701490402222, "pg_loss": -0.10001689940690994, "vf_loss": 6.8173792362213135, "kl": 0.00014015344640938565, "reward": 0.1, "step": 20}
+[step 21/489] reward=0.250 loss=1.046 elapsed=3.9m eta=1.5h
+[step 22/489] reward=0.250 loss=1.111 elapsed=4.0m eta=1.4h
+[step 23/489] reward=0.250 loss=1.068 elapsed=4.2m eta=1.4h
+[step 24/489] reward=0.250 loss=1.072 elapsed=4.4m eta=1.4h
+[step 25/489] reward=0.250 loss=0.762 elapsed=4.5m eta=1.4h
+[step 26/489] reward=0.250 loss=0.448 elapsed=4.7m eta=1.4h
+[step 27/489] reward=0.250 loss=1.427 elapsed=4.9m eta=1.4h
+[step 28/489] reward=0.250 loss=1.203 elapsed=5.0m eta=1.4h
+[step 29/489] reward=0.250 loss=0.631 elapsed=5.1m eta=1.4h
+[step 30/489] reward=0.250 loss=0.811 elapsed=5.2m eta=1.3h
+{"loss": 0.810644268989563, "pg_loss": -0.24988020211458206, "vf_loss": 6.551763534545898, "kl": 0.0002598368446342647, "reward": 0.25, "step": 30}
+[step 31/489] reward=0.250 loss=1.106 elapsed=5.5m eta=1.4h
+[step 32/489] reward=0.250 loss=1.190 elapsed=5.9m eta=1.4h
+[step 33/489] reward=0.250 loss=2.347 elapsed=6.0m eta=1.4h
+[step 34/489] reward=0.250 loss=1.279 elapsed=6.0m eta=1.3h
+[step 35/489] reward=0.250 loss=1.150 elapsed=6.2m eta=1.3h
+[step 36/489] reward=0.250 loss=0.780 elapsed=6.3m eta=1.3h
+[step 37/489] reward=0.250 loss=0.502 elapsed=6.8m eta=1.4h
+[step 38/489] reward=0.250 loss=1.334 elapsed=6.9m eta=1.4h
+[step 39/489] reward=0.250 loss=1.640 elapsed=7.1m eta=1.4h
+[step 40/489] reward=0.250 loss=0.717 elapsed=7.3m eta=1.4h
+{"loss": 0.7165263295173645, "pg_loss": -0.25005926191806793, "vf_loss": 6.0832679271698, "kl": -4.373174897409626e-05, "reward": 0.25, "step": 40}
+[step 41/489] reward=0.250 loss=1.621 elapsed=7.4m eta=1.3h
+[step 42/489] reward=0.100 loss=1.184 elapsed=7.5m eta=1.3h
+[step 43/489] reward=0.250 loss=0.952 elapsed=7.7m eta=1.3h
+[step 44/489] reward=0.250 loss=1.090 elapsed=7.7m eta=1.3h
+[step 45/489] reward=0.250 loss=0.524 elapsed=8.0m eta=1.3h
+[step 46/489] reward=0.250 loss=0.942 elapsed=8.1m eta=1.3h
+[step 47/489] reward=0.100 loss=2.414 elapsed=8.1m eta=1.3h
+[step 48/489] reward=0.100 loss=2.511 elapsed=8.3m eta=1.3h
+[step 49/489] reward=0.250 loss=1.043 elapsed=8.8m eta=1.3h
+[step 50/489] reward=0.100 loss=1.622 elapsed=8.8m eta=1.3h
+{"loss": 1.622124433517456, "pg_loss": -0.09995031729340553, "vf_loss": 9.110371112823486, "kl": -0.0002460797841195017, "reward": 0.1, "step": 50}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-50
+[step 51/489] reward=0.250 loss=0.695 elapsed=9.0m eta=1.3h
+[step 52/489] reward=0.250 loss=1.381 elapsed=9.1m eta=1.3h
+[step 53/489] reward=0.250 loss=0.810 elapsed=9.3m eta=1.3h
+[step 54/489] reward=0.250 loss=0.748 elapsed=9.3m eta=1.2h
+[step 55/489] reward=0.250 loss=0.715 elapsed=9.4m eta=1.2h
+[step 56/489] reward=0.250 loss=0.716 elapsed=9.5m eta=1.2h
+[step 57/489] reward=0.250 loss=0.884 elapsed=9.8m eta=1.2h
+[step 58/489] reward=0.250 loss=1.048 elapsed=9.9m eta=1.2h
+[step 59/489] reward=0.250 loss=0.471 elapsed=10.1m eta=1.2h
+[step 60/489] reward=0.100 loss=1.185 elapsed=10.1m eta=1.2h
+{"loss": 1.1848437786102295, "pg_loss": -0.09999975189566612, "vf_loss": 6.924328804016113, "kl": -0.00011280347825959325, "reward": 0.1, "step": 60}
+[step 61/489] reward=0.250 loss=1.397 elapsed=10.6m eta=1.2h
+[step 62/489] reward=0.250 loss=1.045 elapsed=10.7m eta=1.2h
+[step 63/489] reward=0.250 loss=3.429 elapsed=10.8m eta=1.2h
+[step 64/489] reward=0.250 loss=1.076 elapsed=10.9m eta=1.2h
+[step 65/489] reward=0.250 loss=1.003 elapsed=11.2m eta=1.2h
+[step 66/489] reward=0.100 loss=1.024 elapsed=11.4m eta=1.2h
+[step 67/489] reward=0.250 loss=0.543 elapsed=11.6m eta=1.2h
+[step 68/489] reward=0.250 loss=1.262 elapsed=11.7m eta=1.2h
+[step 69/489] reward=0.250 loss=0.570 elapsed=11.9m eta=1.2h
+[step 70/489] reward=0.100 loss=1.034 elapsed=12.1m eta=1.2h
+{"loss": 1.0342700481414795, "pg_loss": -0.0999995581805706, "vf_loss": 6.171343564987183, "kl": 1.9764902390306816e-06, "reward": 0.1, "step": 70}
+[step 71/489] reward=0.250 loss=1.870 elapsed=12.4m eta=1.2h
+[step 72/489] reward=0.100 loss=0.899 elapsed=12.7m eta=1.2h
+[step 73/489] reward=0.100 loss=1.176 elapsed=12.9m eta=1.2h
+[step 74/489] reward=0.250 loss=0.958 elapsed=13.0m eta=1.2h
+[step 75/489] reward=0.250 loss=1.003 elapsed=13.2m eta=1.2h
+[step 76/489] reward=0.250 loss=0.632 elapsed=13.3m eta=1.2h
+[step 77/489] reward=0.250 loss=0.742 elapsed=13.4m eta=1.2h
+[step 78/489] reward=0.250 loss=0.660 elapsed=13.6m eta=1.2h
+[step 79/489] reward=0.250 loss=0.811 elapsed=13.9m eta=1.2h
+[step 80/489] reward=0.250 loss=0.574 elapsed=14.1m eta=1.2h
+{"loss": 0.5741754174232483, "pg_loss": -0.2500169575214386, "vf_loss": 5.371105909347534, "kl": -5.929558483330766e-05, "reward": 0.25, "step": 80}
+[step 81/489] reward=0.250 loss=0.756 elapsed=14.2m eta=1.2h
+[step 82/489] reward=0.250 loss=1.120 elapsed=14.4m eta=1.2h
+[step 83/489] reward=0.250 loss=1.137 elapsed=14.6m eta=1.2h
+[step 84/489] reward=0.250 loss=0.815 elapsed=14.7m eta=1.2h
+[step 85/489] reward=0.250 loss=0.855 elapsed=15.0m eta=1.2h
+[step 86/489] reward=0.250 loss=0.746 elapsed=15.3m eta=1.2h
+[step 87/489] reward=0.100 loss=0.822 elapsed=15.4m eta=1.2h
+[step 88/489] reward=0.250 loss=0.695 elapsed=15.6m eta=1.2h
+[step 89/489] reward=0.250 loss=1.295 elapsed=15.7m eta=1.2h
+[step 90/489] reward=0.250 loss=1.526 elapsed=15.8m eta=1.2h
+{"loss": 1.5263947248458862, "pg_loss": -0.25012022256851196, "vf_loss": 10.133846282958984, "kl": -0.0006703672625008039, "reward": 0.25, "step": 90}
+[step 91/489] reward=0.250 loss=0.850 elapsed=15.9m eta=1.2h
+[step 92/489] reward=0.100 loss=0.942 elapsed=16.0m eta=1.2h
+[step 93/489] reward=0.250 loss=1.449 elapsed=16.1m eta=1.1h
+[step 94/489] reward=0.100 loss=1.504 elapsed=16.2m eta=1.1h
+[step 95/489] reward=0.250 loss=0.638 elapsed=16.3m eta=1.1h
+[step 96/489] reward=0.250 loss=1.508 elapsed=16.4m eta=1.1h
+[step 97/489] reward=0.100 loss=1.635 elapsed=16.4m eta=1.1h
+[step 98/489] reward=0.250 loss=0.552 elapsed=16.6m eta=1.1h
+[step 99/489] reward=0.250 loss=1.448 elapsed=16.6m eta=1.1h
+[step 100/489] reward=0.250 loss=0.326 elapsed=16.8m eta=1.1h
+{"loss": 0.32567960023880005, "pg_loss": -0.25001437962055206, "vf_loss": 4.128851890563965, "kl": -0.00031034788116812706, "reward": 0.25, "step": 100}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-100
+[step 101/489] reward=0.100 loss=1.823 elapsed=16.9m eta=1.1h
+[step 102/489] reward=0.250 loss=0.805 elapsed=17.0m eta=1.1h
+[step 103/489] reward=0.100 loss=1.298 elapsed=17.0m eta=1.1h
+[step 104/489] reward=0.250 loss=1.279 elapsed=17.1m eta=1.1h
+[step 105/489] reward=0.100 loss=1.449 elapsed=17.1m eta=1.0h
+[step 106/489] reward=0.250 loss=1.188 elapsed=17.2m eta=1.0h
+[step 107/489] reward=0.250 loss=0.550 elapsed=17.3m eta=1.0h
+[step 108/489] reward=0.250 loss=1.689 elapsed=17.3m eta=1.0h
+[step 109/489] reward=0.250 loss=0.574 elapsed=17.5m eta=1.0h
+[step 110/489] reward=0.250 loss=1.122 elapsed=17.5m eta=1.0h
+{"loss": 1.1217355728149414, "pg_loss": -0.2500687763094902, "vf_loss": 8.109432697296143, "kl": -6.757285154890269e-05, "reward": 0.25, "step": 110}
+[step 111/489] reward=0.250 loss=1.199 elapsed=17.6m eta=1.0h
+[step 112/489] reward=0.250 loss=0.474 elapsed=17.7m eta=1.0h
+[step 113/489] reward=0.250 loss=0.929 elapsed=17.8m eta=1.0h
+[step 114/489] reward=0.100 loss=1.385 elapsed=17.8m eta=1.0h
+[step 115/489] reward=0.250 loss=0.955 elapsed=17.9m eta=1.0h
+[step 116/489] reward=0.250 loss=0.662 elapsed=18.0m eta=1.0h
+[step 117/489] reward=0.250 loss=0.706 elapsed=18.3m eta=1.0h
+[step 118/489] reward=0.100 loss=0.920 elapsed=18.4m eta=1.0h
+[step 119/489] reward=0.250 loss=0.784 elapsed=18.4m eta=1.0h
+[step 120/489] reward=0.250 loss=1.905 elapsed=18.5m eta=0.9h
+{"loss": 1.9053492546081543, "pg_loss": -0.2500320076942444, "vf_loss": 12.027721405029297, "kl": -0.0006550560938194394, "reward": 0.25, "step": 120}
+[step 121/489] reward=0.250 loss=1.142 elapsed=18.6m eta=0.9h
+[step 122/489] reward=0.250 loss=0.821 elapsed=18.6m eta=0.9h
+[step 123/489] reward=0.250 loss=0.957 elapsed=18.7m eta=0.9h
+[step 124/489] reward=0.250 loss=0.605 elapsed=18.7m eta=0.9h
+[step 125/489] reward=0.250 loss=1.545 elapsed=18.8m eta=0.9h
+[step 126/489] reward=0.100 loss=0.828 elapsed=18.8m eta=0.9h
+[step 127/489] reward=0.250 loss=1.326 elapsed=18.9m eta=0.9h
+[step 128/489] reward=0.250 loss=0.635 elapsed=19.0m eta=0.9h
+[step 129/489] reward=0.250 loss=0.800 elapsed=19.1m eta=0.9h
+[step 130/489] reward=0.250 loss=0.806 elapsed=19.3m eta=0.9h
+{"loss": 0.8056408166885376, "pg_loss": -0.2499687373638153, "vf_loss": 6.527575492858887, "kl": 0.00031570122519042343, "reward": 0.25, "step": 130}
+[step 131/489] reward=0.100 loss=0.664 elapsed=19.4m eta=0.9h
+[step 132/489] reward=0.100 loss=1.358 elapsed=19.4m eta=0.9h
+[step 133/489] reward=0.250 loss=1.364 elapsed=19.5m eta=0.9h
+[step 134/489] reward=0.250 loss=0.588 elapsed=19.6m eta=0.9h
+[step 135/489] reward=0.250 loss=0.790 elapsed=19.8m eta=0.9h
+[step 136/489] reward=0.100 loss=0.958 elapsed=19.9m eta=0.9h
+[step 137/489] reward=0.250 loss=1.042 elapsed=19.9m eta=0.9h
+[step 138/489] reward=0.250 loss=0.830 elapsed=20.0m eta=0.8h
+[step 139/489] reward=0.250 loss=0.637 elapsed=20.0m eta=0.8h
+[step 140/489] reward=0.250 loss=0.907 elapsed=20.3m eta=0.8h
+{"loss": 0.9073168039321899, "pg_loss": -0.250029057264328, "vf_loss": 7.036475896835327, "kl": 0.00039894579094834626, "reward": 0.25, "step": 140}
+[step 141/489] reward=0.250 loss=0.799 elapsed=20.3m eta=0.8h
+[step 142/489] reward=0.100 loss=0.938 elapsed=20.5m eta=0.8h
+[step 143/489] reward=0.250 loss=0.722 elapsed=20.6m eta=0.8h
+[step 144/489] reward=0.250 loss=0.744 elapsed=20.7m eta=0.8h
+[step 145/489] reward=0.250 loss=0.408 elapsed=20.7m eta=0.8h
+[step 146/489] reward=0.250 loss=0.644 elapsed=20.8m eta=0.8h
+[step 147/489] reward=0.250 loss=1.122 elapsed=20.9m eta=0.8h
+[step 148/489] reward=0.250 loss=0.808 elapsed=21.0m eta=0.8h
+[step 149/489] reward=0.250 loss=1.028 elapsed=21.1m eta=0.8h
+[step 150/489] reward=0.100 loss=1.472 elapsed=21.2m eta=0.8h
+{"loss": 1.471925973892212, "pg_loss": -0.10001013800501823, "vf_loss": 8.359813690185547, "kl": -8.22600195533596e-05, "reward": 0.1, "step": 150}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-150
+[step 151/489] reward=0.100 loss=0.851 elapsed=21.3m eta=0.8h
+[step 152/489] reward=0.250 loss=0.912 elapsed=21.4m eta=0.8h
+[step 153/489] reward=0.250 loss=1.053 elapsed=21.4m eta=0.8h
+[step 154/489] reward=0.250 loss=1.936 elapsed=21.5m eta=0.8h
+[step 155/489] reward=0.250 loss=0.444 elapsed=21.7m eta=0.8h
+[step 156/489] reward=0.250 loss=0.758 elapsed=21.8m eta=0.8h
+[step 157/489] reward=0.100 loss=2.416 elapsed=21.9m eta=0.8h
+[step 158/489] reward=0.250 loss=0.663 elapsed=22.1m eta=0.8h
+[step 159/489] reward=0.250 loss=0.979 elapsed=22.2m eta=0.8h
+[step 160/489] reward=0.250 loss=0.714 elapsed=22.3m eta=0.8h
+{"loss": 0.7144148349761963, "pg_loss": -0.24997519701719284, "vf_loss": 6.071355819702148, "kl": 0.0004702060541603714, "reward": 0.25, "step": 160}
+[step 161/489] reward=0.250 loss=0.368 elapsed=22.4m eta=0.8h
+[step 162/489] reward=0.250 loss=0.464 elapsed=22.6m eta=0.8h
+[step 163/489] reward=0.250 loss=0.602 elapsed=22.7m eta=0.8h
+[step 164/489] reward=0.250 loss=0.781 elapsed=22.8m eta=0.8h
+[step 165/489] reward=0.250 loss=0.562 elapsed=22.8m eta=0.7h
+[step 166/489] reward=0.250 loss=2.844 elapsed=22.9m eta=0.7h
+[step 167/489] reward=0.250 loss=1.827 elapsed=22.9m eta=0.7h
+[step 168/489] reward=0.100 loss=1.065 elapsed=23.0m eta=0.7h
+[step 169/489] reward=0.250 loss=1.789 elapsed=23.1m eta=0.7h
+[step 170/489] reward=0.250 loss=0.586 elapsed=23.2m eta=0.7h
+{"loss": 0.5858858227729797, "pg_loss": -0.2499384954571724, "vf_loss": 5.428778886795044, "kl": 3.529752393660601e-05, "reward": 0.25, "step": 170}
+[step 171/489] reward=0.250 loss=0.810 elapsed=23.4m eta=0.7h
+[step 172/489] reward=0.250 loss=0.778 elapsed=23.5m eta=0.7h
+[step 173/489] reward=0.250 loss=0.505 elapsed=23.6m eta=0.7h
+[step 174/489] reward=0.250 loss=0.954 elapsed=23.8m eta=0.7h
+[step 175/489] reward=0.250 loss=0.526 elapsed=24.0m eta=0.7h
+[step 176/489] reward=0.250 loss=0.784 elapsed=24.0m eta=0.7h
+[step 177/489] reward=0.250 loss=0.671 elapsed=24.1m eta=0.7h
+[step 178/489] reward=0.250 loss=1.790 elapsed=24.2m eta=0.7h
+[step 179/489] reward=0.250 loss=1.435 elapsed=24.2m eta=0.7h
+[step 180/489] reward=0.250 loss=1.600 elapsed=24.3m eta=0.7h
+{"loss": 1.5997841358184814, "pg_loss": -0.25007326900959015, "vf_loss": 10.499675273895264, "kl": -2.2239157260628417e-05, "reward": 0.25, "step": 180}
+[step 181/489] reward=0.250 loss=0.702 elapsed=24.3m eta=0.7h
+[step 182/489] reward=0.250 loss=0.678 elapsed=24.5m eta=0.7h
+[step 183/489] reward=0.250 loss=0.858 elapsed=24.5m eta=0.7h
+[step 184/489] reward=0.250 loss=0.603 elapsed=24.6m eta=0.7h
+[step 185/489] reward=0.100 loss=1.371 elapsed=24.7m eta=0.7h
+[step 186/489] reward=0.250 loss=1.324 elapsed=24.7m eta=0.7h
+[step 187/489] reward=0.100 loss=0.763 elapsed=24.9m eta=0.7h
+[step 188/489] reward=0.250 loss=1.749 elapsed=25.0m eta=0.7h
+[step 189/489] reward=0.250 loss=0.784 elapsed=25.0m eta=0.7h
+[step 190/489] reward=0.250 loss=1.385 elapsed=25.0m eta=0.7h
+{"loss": 1.384644627571106, "pg_loss": -0.25017669796943665, "vf_loss": 9.424056053161621, "kl": 0.0009336472139693797, "reward": 0.25, "step": 190}
+[step 191/489] reward=0.100 loss=1.541 elapsed=25.1m eta=0.7h
+[step 192/489] reward=0.100 loss=1.095 elapsed=25.2m eta=0.7h
+[step 193/489] reward=0.250 loss=1.084 elapsed=25.3m eta=0.6h
+[step 194/489] reward=0.250 loss=1.485 elapsed=25.5m eta=0.6h
+[step 195/489] reward=0.250 loss=0.829 elapsed=25.5m eta=0.6h
+[step 196/489] reward=0.100 loss=0.794 elapsed=25.6m eta=0.6h
+[step 197/489] reward=0.250 loss=1.635 elapsed=25.7m eta=0.6h
+[step 198/489] reward=0.250 loss=0.943 elapsed=25.8m eta=0.6h
+[step 199/489] reward=0.250 loss=3.362 elapsed=25.8m eta=0.6h
+[step 200/489] reward=0.250 loss=0.509 elapsed=26.0m eta=0.6h
+{"loss": 0.5092334747314453, "pg_loss": -0.24997539818286896, "vf_loss": 5.045644044876099, "kl": 0.00027729777502827346, "reward": 0.25, "step": 200}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-200
+[step 201/489] reward=0.100 loss=1.309 elapsed=26.1m eta=0.6h
+[step 202/489] reward=0.250 loss=0.562 elapsed=26.2m eta=0.6h
+[step 203/489] reward=0.250 loss=0.515 elapsed=26.3m eta=0.6h
+[step 204/489] reward=0.250 loss=0.830 elapsed=26.4m eta=0.6h
+[step 205/489] reward=0.250 loss=1.358 elapsed=26.4m eta=0.6h
+[step 206/489] reward=0.250 loss=1.065 elapsed=26.5m eta=0.6h
+[step 207/489] reward=0.100 loss=1.224 elapsed=26.6m eta=0.6h
+[step 208/489] reward=0.250 loss=0.570 elapsed=26.6m eta=0.6h
+[step 209/489] reward=0.250 loss=0.526 elapsed=26.7m eta=0.6h
+[step 210/489] reward=0.250 loss=0.892 elapsed=27.0m eta=0.6h
+{"loss": 0.8916070461273193, "pg_loss": -0.25001710653305054, "vf_loss": 6.95854115486145, "kl": -0.00033492789953015745, "reward": 0.25, "step": 210}
+[step 211/489] reward=0.250 loss=1.259 elapsed=27.1m eta=0.6h
+[step 212/489] reward=0.250 loss=0.410 elapsed=27.2m eta=0.6h
+[step 213/489] reward=0.250 loss=0.866 elapsed=27.2m eta=0.6h
+[step 214/489] reward=0.250 loss=0.630 elapsed=27.3m eta=0.6h
+[step 215/489] reward=0.100 loss=1.085 elapsed=27.4m eta=0.6h
+[step 216/489] reward=0.250 loss=0.836 elapsed=27.5m eta=0.6h
+[step 217/489] reward=0.250 loss=0.446 elapsed=27.6m eta=0.6h
+[step 218/489] reward=0.100 loss=1.466 elapsed=27.6m eta=0.6h
+[step 219/489] reward=0.250 loss=1.556 elapsed=27.7m eta=0.6h
+[step 220/489] reward=0.100 loss=1.042 elapsed=27.8m eta=0.6h
+{"loss": 1.0418641567230225, "pg_loss": -0.0999881662428379, "vf_loss": 6.211166143417358, "kl": -0.0019635253120213747, "reward": 0.1, "step": 220}
+[step 221/489] reward=0.250 loss=0.862 elapsed=27.8m eta=0.6h
+[step 222/489] reward=0.250 loss=0.598 elapsed=27.9m eta=0.6h
+[step 223/489] reward=0.250 loss=1.524 elapsed=27.9m eta=0.6h
+[step 224/489] reward=0.250 loss=0.767 elapsed=28.1m eta=0.6h
+[step 225/489] reward=0.100 loss=2.084 elapsed=28.1m eta=0.5h
+[step 226/489] reward=0.250 loss=0.533 elapsed=28.4m eta=0.6h
+[step 227/489] reward=0.250 loss=1.221 elapsed=28.5m eta=0.5h
+[step 228/489] reward=0.250 loss=1.518 elapsed=28.5m eta=0.5h
+[step 229/489] reward=0.250 loss=1.332 elapsed=28.6m eta=0.5h
+[step 230/489] reward=0.250 loss=0.593 elapsed=28.6m eta=0.5h
+{"loss": 0.5931042432785034, "pg_loss": -0.24988019466400146, "vf_loss": 5.4677979946136475, "kl": -0.003474712371826172, "reward": 0.25, "step": 230}
+[step 231/489] reward=0.250 loss=1.671 elapsed=28.7m eta=0.5h
+[step 232/489] reward=0.250 loss=0.566 elapsed=28.8m eta=0.5h
+[step 233/489] reward=0.100 loss=0.790 elapsed=28.8m eta=0.5h
+[step 234/489] reward=0.250 loss=1.122 elapsed=28.9m eta=0.5h
+[step 235/489] reward=0.250 loss=0.551 elapsed=29.0m eta=0.5h
+[step 236/489] reward=0.250 loss=3.378 elapsed=29.0m eta=0.5h
+[step 237/489] reward=0.250 loss=0.632 elapsed=29.1m eta=0.5h
+[step 238/489] reward=0.250 loss=0.715 elapsed=29.2m eta=0.5h
+[step 239/489] reward=0.250 loss=0.507 elapsed=29.3m eta=0.5h
+[step 240/489] reward=0.250 loss=0.534 elapsed=29.5m eta=0.5h
+{"loss": 0.5335108041763306, "pg_loss": -0.2500087097287178, "vf_loss": 5.168008327484131, "kl": -0.0003673048777272925, "reward": 0.25, "step": 240}
+[step 241/489] reward=0.250 loss=0.864 elapsed=29.6m eta=0.5h
+[step 242/489] reward=0.250 loss=0.572 elapsed=29.7m eta=0.5h
+[step 243/489] reward=0.100 loss=1.200 elapsed=29.8m eta=0.5h
+[step 244/489] reward=0.250 loss=0.494 elapsed=30.0m eta=0.5h
+[step 245/489] reward=0.250 loss=0.372 elapsed=30.1m eta=0.5h
+[step 246/489] reward=0.100 loss=1.278 elapsed=30.1m eta=0.5h
+[step 247/489] reward=0.250 loss=0.671 elapsed=30.2m eta=0.5h
+[step 248/489] reward=0.250 loss=1.076 elapsed=30.2m eta=0.5h
+[step 249/489] reward=0.250 loss=0.822 elapsed=30.4m eta=0.5h
+[step 250/489] reward=0.250 loss=0.844 elapsed=30.4m eta=0.5h
+{"loss": 0.843941867351532, "pg_loss": -0.24998806416988373, "vf_loss": 6.718957901000977, "kl": 0.0006319298699963838, "reward": 0.25, "step": 250}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-250
+[step 251/489] reward=0.250 loss=0.836 elapsed=30.5m eta=0.5h
+[step 252/489] reward=0.250 loss=1.690 elapsed=30.6m eta=0.5h
+[step 253/489] reward=0.250 loss=0.572 elapsed=30.7m eta=0.5h
+[step 254/489] reward=0.100 loss=1.801 elapsed=30.8m eta=0.5h
+[step 255/489] reward=0.250 loss=2.852 elapsed=30.8m eta=0.5h
+[step 256/489] reward=0.100 loss=0.757 elapsed=31.1m eta=0.5h
+[step 257/489] reward=0.250 loss=1.214 elapsed=31.2m eta=0.5h
+[step 258/489] reward=0.250 loss=1.041 elapsed=31.3m eta=0.5h
+[step 259/489] reward=0.250 loss=0.837 elapsed=31.4m eta=0.5h
+[step 260/489] reward=0.100 loss=1.019 elapsed=31.4m eta=0.5h
+{"loss": 1.018697738647461, "pg_loss": -0.09995492547750473, "vf_loss": 6.0908613204956055, "kl": 0.0021768403239548206, "reward": 0.1, "step": 260}
+[step 261/489] reward=0.250 loss=1.552 elapsed=31.5m eta=0.5h
+[step 262/489] reward=0.250 loss=0.729 elapsed=31.8m eta=0.5h
+[step 263/489] reward=0.250 loss=0.466 elapsed=31.9m eta=0.5h
+[step 264/489] reward=0.250 loss=0.717 elapsed=32.0m eta=0.5h
+[step 265/489] reward=0.100 loss=1.298 elapsed=32.0m eta=0.5h
+[step 266/489] reward=0.250 loss=1.020 elapsed=32.0m eta=0.4h
+[step 267/489] reward=0.250 loss=0.463 elapsed=32.1m eta=0.4h
+[step 268/489] reward=0.250 loss=1.772 elapsed=32.1m eta=0.4h
+[step 269/489] reward=0.250 loss=1.289 elapsed=32.2m eta=0.4h
+[step 270/489] reward=0.250 loss=0.753 elapsed=32.3m eta=0.4h
+{"loss": 0.7532522678375244, "pg_loss": -0.2499469667673111, "vf_loss": 6.264985084533691, "kl": 0.0007457103056367487, "reward": 0.25, "step": 270}
+[step 271/489] reward=0.250 loss=1.527 elapsed=32.4m eta=0.4h
+[step 272/489] reward=0.250 loss=0.431 elapsed=32.5m eta=0.4h
+[step 273/489] reward=0.250 loss=0.758 elapsed=32.6m eta=0.4h
+[step 274/489] reward=0.250 loss=0.389 elapsed=32.7m eta=0.4h
+[step 275/489] reward=0.250 loss=0.857 elapsed=32.7m eta=0.4h
+[step 276/489] reward=0.250 loss=0.641 elapsed=32.8m eta=0.4h
+[step 277/489] reward=0.250 loss=0.420 elapsed=32.9m eta=0.4h
+[step 278/489] reward=0.250 loss=1.887 elapsed=33.0m eta=0.4h
+[step 279/489] reward=0.250 loss=1.274 elapsed=33.2m eta=0.4h
+[step 280/489] reward=0.250 loss=0.550 elapsed=33.2m eta=0.4h
+{"loss": 0.549961268901825, "pg_loss": -0.24999145418405533, "vf_loss": 5.25042724609375, "kl": -0.0007064925448503345, "reward": 0.25, "step": 280}
+[step 281/489] reward=0.250 loss=1.517 elapsed=33.3m eta=0.4h
+[step 282/489] reward=0.100 loss=1.037 elapsed=33.4m eta=0.4h
+[step 283/489] reward=0.250 loss=0.512 elapsed=33.5m eta=0.4h
+[step 284/489] reward=0.100 loss=1.520 elapsed=33.7m eta=0.4h
+[step 285/489] reward=0.250 loss=0.635 elapsed=33.8m eta=0.4h
+[step 286/489] reward=0.250 loss=0.923 elapsed=33.9m eta=0.4h
+[step 287/489] reward=0.100 loss=0.782 elapsed=34.0m eta=0.4h
+[step 288/489] reward=0.100 loss=0.875 elapsed=34.0m eta=0.4h
+[step 289/489] reward=0.250 loss=0.985 elapsed=34.0m eta=0.4h
+[step 290/489] reward=0.250 loss=0.582 elapsed=34.1m eta=0.4h
+{"loss": 0.5820374488830566, "pg_loss": -0.25002607703208923, "vf_loss": 5.411769390106201, "kl": -0.0013214974896982312, "reward": 0.25, "step": 290}
+[step 291/489] reward=0.250 loss=0.416 elapsed=34.2m eta=0.4h
+[step 292/489] reward=0.250 loss=0.590 elapsed=34.4m eta=0.4h
+[step 293/489] reward=0.250 loss=0.552 elapsed=34.5m eta=0.4h
+[step 294/489] reward=0.100 loss=0.887 elapsed=34.5m eta=0.4h
+[step 295/489] reward=0.250 loss=0.810 elapsed=34.6m eta=0.4h
+[step 296/489] reward=0.000 loss=1.261 elapsed=34.8m eta=0.4h
+[step 297/489] reward=0.250 loss=0.472 elapsed=34.9m eta=0.4h
+[step 298/489] reward=0.250 loss=0.594 elapsed=35.1m eta=0.4h
+[step 299/489] reward=0.250 loss=0.423 elapsed=35.2m eta=0.4h
+[step 300/489] reward=0.250 loss=0.576 elapsed=35.3m eta=0.4h
+{"loss": 0.575671374797821, "pg_loss": -0.24998518079519272, "vf_loss": 5.379849195480347, "kl": -0.0016405991627834737, "reward": 0.25, "step": 300}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-300
+[step 301/489] reward=0.100 loss=0.989 elapsed=35.4m eta=0.4h
+[step 302/489] reward=0.100 loss=1.010 elapsed=35.5m eta=0.4h
+[step 303/489] reward=0.250 loss=1.667 elapsed=35.6m eta=0.4h
+[step 304/489] reward=0.100 loss=0.758 elapsed=35.6m eta=0.4h
+[step 305/489] reward=0.250 loss=0.653 elapsed=35.7m eta=0.4h
+[step 306/489] reward=0.250 loss=0.482 elapsed=35.8m eta=0.4h
+[step 307/489] reward=0.250 loss=0.466 elapsed=35.9m eta=0.4h
+[step 308/489] reward=0.100 loss=2.541 elapsed=35.9m eta=0.4h
+[step 309/489] reward=0.250 loss=0.606 elapsed=36.0m eta=0.3h
+[step 310/489] reward=0.000 loss=1.259 elapsed=36.2m eta=0.3h
+{"loss": 1.2590428590774536, "pg_loss": 0.0, "vf_loss": 6.297948598861694, "kl": -0.002734555979259312, "reward": 0.0, "step": 310}
+[step 311/489] reward=0.250 loss=0.638 elapsed=36.3m eta=0.3h
+[step 312/489] reward=0.250 loss=1.279 elapsed=36.3m eta=0.3h
+[step 313/489] reward=0.250 loss=1.295 elapsed=36.4m eta=0.3h
+[step 314/489] reward=0.100 loss=0.989 elapsed=36.4m eta=0.3h
+[step 315/489] reward=0.250 loss=0.827 elapsed=36.5m eta=0.3h
+[step 316/489] reward=0.250 loss=0.948 elapsed=36.6m eta=0.3h
+[step 317/489] reward=0.250 loss=0.689 elapsed=36.6m eta=0.3h
+[step 318/489] reward=0.250 loss=0.960 elapsed=36.8m eta=0.3h
+[step 319/489] reward=0.250 loss=0.729 elapsed=36.9m eta=0.3h
+[step 320/489] reward=0.250 loss=0.545 elapsed=36.9m eta=0.3h
+{"loss": 0.5445815324783325, "pg_loss": -0.25004249811172485, "vf_loss": 5.215262174606323, "kl": 0.008070397190749645, "reward": 0.25, "step": 320}
+[step 321/489] reward=0.250 loss=0.981 elapsed=37.0m eta=0.3h
+[step 322/489] reward=0.100 loss=1.386 elapsed=37.0m eta=0.3h
+[step 323/489] reward=0.100 loss=1.315 elapsed=37.2m eta=0.3h
+[step 324/489] reward=0.250 loss=0.436 elapsed=37.3m eta=0.3h
+[step 325/489] reward=0.250 loss=1.102 elapsed=37.4m eta=0.3h
+[step 326/489] reward=0.250 loss=0.727 elapsed=37.4m eta=0.3h
+[step 327/489] reward=0.250 loss=0.789 elapsed=37.5m eta=0.3h
+[step 328/489] reward=0.250 loss=0.496 elapsed=37.6m eta=0.3h
+[step 329/489] reward=0.250 loss=0.864 elapsed=37.7m eta=0.3h
+[step 330/489] reward=0.250 loss=1.270 elapsed=37.7m eta=0.3h
+{"loss": 1.2698757648468018, "pg_loss": -0.2501513212919235, "vf_loss": 8.853872776031494, "kl": -0.0029808105900883675, "reward": 0.25, "step": 330}
+[step 331/489] reward=0.250 loss=1.696 elapsed=37.8m eta=0.3h
+[step 332/489] reward=0.250 loss=0.695 elapsed=37.9m eta=0.3h
+[step 333/489] reward=0.250 loss=0.530 elapsed=38.0m eta=0.3h
+[step 334/489] reward=0.100 loss=1.003 elapsed=38.0m eta=0.3h
+[step 335/489] reward=0.250 loss=1.059 elapsed=38.1m eta=0.3h
+[step 336/489] reward=0.250 loss=0.329 elapsed=38.2m eta=0.3h
+[step 337/489] reward=0.100 loss=0.956 elapsed=38.3m eta=0.3h
+[step 338/489] reward=0.100 loss=1.092 elapsed=38.3m eta=0.3h
+[step 339/489] reward=0.250 loss=0.604 elapsed=38.6m eta=0.3h
+[step 340/489] reward=0.250 loss=0.528 elapsed=38.8m eta=0.3h
+{"loss": 0.5280512571334839, "pg_loss": -0.2499915510416031, "vf_loss": 5.140374183654785, "kl": -0.0002025373323704116, "reward": 0.25, "step": 340}
+[step 341/489] reward=0.100 loss=0.930 elapsed=38.9m eta=0.3h
+[step 342/489] reward=0.250 loss=0.651 elapsed=38.9m eta=0.3h
+[step 343/489] reward=0.250 loss=0.513 elapsed=39.0m eta=0.3h
+[step 344/489] reward=0.100 loss=1.117 elapsed=39.0m eta=0.3h
+[step 345/489] reward=0.250 loss=0.823 elapsed=39.1m eta=0.3h
+[step 346/489] reward=0.250 loss=0.382 elapsed=39.2m eta=0.3h
+[step 347/489] reward=0.250 loss=1.367 elapsed=39.2m eta=0.3h
+[step 348/489] reward=0.250 loss=0.695 elapsed=39.5m eta=0.3h
+[step 349/489] reward=0.250 loss=1.330 elapsed=39.5m eta=0.3h
+[step 350/489] reward=0.100 loss=1.034 elapsed=39.6m eta=0.3h
+{"loss": 1.034382700920105, "pg_loss": -0.10000530257821083, "vf_loss": 6.173201322555542, "kl": -0.0012345314025878906, "reward": 0.1, "step": 350}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-350
+[step 351/489] reward=0.100 loss=1.086 elapsed=39.7m eta=0.3h
+[step 352/489] reward=0.250 loss=0.520 elapsed=39.7m eta=0.3h
+[step 353/489] reward=0.250 loss=0.382 elapsed=39.9m eta=0.3h
+[step 354/489] reward=0.250 loss=0.263 elapsed=40.0m eta=0.3h
+[step 355/489] reward=0.250 loss=0.671 elapsed=40.1m eta=0.3h
+[step 356/489] reward=0.250 loss=0.554 elapsed=40.3m eta=0.3h
+[step 357/489] reward=0.100 loss=1.446 elapsed=40.3m eta=0.2h
+[step 358/489] reward=0.250 loss=1.518 elapsed=40.4m eta=0.2h
+[step 359/489] reward=0.250 loss=0.721 elapsed=40.5m eta=0.2h
+[step 360/489] reward=0.250 loss=0.647 elapsed=40.5m eta=0.2h
+{"loss": 0.6471278667449951, "pg_loss": -0.2500254362821579, "vf_loss": 5.736604452133179, "kl": -0.0007110395235940814, "reward": 0.25, "step": 360}
+[step 361/489] reward=0.100 loss=0.938 elapsed=40.6m eta=0.2h
+[step 362/489] reward=0.100 loss=0.968 elapsed=40.9m eta=0.2h
+[step 363/489] reward=0.250 loss=0.828 elapsed=41.0m eta=0.2h
+[step 364/489] reward=0.250 loss=0.733 elapsed=41.1m eta=0.2h
+[step 365/489] reward=0.250 loss=0.452 elapsed=41.2m eta=0.2h
+[step 366/489] reward=0.250 loss=0.499 elapsed=41.2m eta=0.2h
+[step 367/489] reward=0.250 loss=1.002 elapsed=41.2m eta=0.2h
+[step 368/489] reward=0.250 loss=0.327 elapsed=41.5m eta=0.2h
+[step 369/489] reward=0.100 loss=0.577 elapsed=41.5m eta=0.2h
+[step 370/489] reward=0.250 loss=0.460 elapsed=41.7m eta=0.2h
+{"loss": 0.4598161578178406, "pg_loss": -0.2500399798154831, "vf_loss": 4.7996826171875, "kl": -0.00020208665955578908, "reward": 0.25, "step": 370}
+[step 371/489] reward=0.250 loss=0.574 elapsed=42.0m eta=0.2h
+[step 372/489] reward=0.250 loss=0.440 elapsed=42.0m eta=0.2h
+[step 373/489] reward=0.250 loss=0.712 elapsed=42.1m eta=0.2h
+[step 374/489] reward=0.100 loss=1.148 elapsed=42.1m eta=0.2h
+[step 375/489] reward=0.250 loss=0.725 elapsed=42.2m eta=0.2h
+[step 376/489] reward=0.250 loss=0.732 elapsed=42.3m eta=0.2h
+[step 377/489] reward=0.250 loss=1.030 elapsed=42.3m eta=0.2h
+[step 378/489] reward=0.100 loss=1.120 elapsed=42.4m eta=0.2h
+[step 379/489] reward=0.250 loss=0.564 elapsed=42.4m eta=0.2h
+[step 380/489] reward=0.250 loss=0.800 elapsed=42.5m eta=0.2h
+{"loss": 0.7997375726699829, "pg_loss": -0.2502099722623825, "vf_loss": 6.499295949935913, "kl": 0.0014915752108208835, "reward": 0.25, "step": 380}
+[step 381/489] reward=0.250 loss=0.778 elapsed=42.5m eta=0.2h
+[step 382/489] reward=0.100 loss=1.293 elapsed=42.5m eta=0.2h
+[step 383/489] reward=0.250 loss=0.498 elapsed=42.7m eta=0.2h
+[step 384/489] reward=0.100 loss=0.929 elapsed=42.7m eta=0.2h
+[step 385/489] reward=0.250 loss=0.829 elapsed=42.8m eta=0.2h
+[step 386/489] reward=0.250 loss=0.382 elapsed=42.8m eta=0.2h
+[step 387/489] reward=0.250 loss=1.703 elapsed=42.9m eta=0.2h
+[step 388/489] reward=0.250 loss=0.603 elapsed=43.0m eta=0.2h
+[step 389/489] reward=0.250 loss=0.835 elapsed=43.1m eta=0.2h
+[step 390/489] reward=0.100 loss=0.848 elapsed=43.1m eta=0.2h
+{"loss": 0.8480719327926636, "pg_loss": -0.0999813973903656, "vf_loss": 5.241880416870117, "kl": -0.0017068955348804593, "reward": 0.1, "step": 390}
+[step 391/489] reward=0.100 loss=1.569 elapsed=43.2m eta=0.2h
+[step 392/489] reward=0.250 loss=1.194 elapsed=43.3m eta=0.2h
+[step 393/489] reward=0.100 loss=1.297 elapsed=43.3m eta=0.2h
+[step 394/489] reward=0.100 loss=0.932 elapsed=43.4m eta=0.2h
+[step 395/489] reward=0.250 loss=1.056 elapsed=43.5m eta=0.2h
+[step 396/489] reward=0.250 loss=0.623 elapsed=43.6m eta=0.2h
+[step 397/489] reward=0.100 loss=2.621 elapsed=43.6m eta=0.2h
+[step 398/489] reward=0.250 loss=2.651 elapsed=43.7m eta=0.2h
+[step 399/489] reward=0.250 loss=0.944 elapsed=43.8m eta=0.2h
+[step 400/489] reward=0.100 loss=2.308 elapsed=43.9m eta=0.2h
+{"loss": 2.307851552963257, "pg_loss": -0.10000902786850929, "vf_loss": 12.54531192779541, "kl": -0.00596437300555408, "reward": 0.1, "step": 400}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-400
+[step 401/489] reward=0.250 loss=0.655 elapsed=43.9m eta=0.2h
+[step 402/489] reward=0.100 loss=0.854 elapsed=44.1m eta=0.2h
+[step 403/489] reward=0.250 loss=0.946 elapsed=44.2m eta=0.2h
+[step 404/489] reward=0.250 loss=0.633 elapsed=44.2m eta=0.2h
+[step 405/489] reward=0.250 loss=0.983 elapsed=44.4m eta=0.2h
+[step 406/489] reward=0.100 loss=1.178 elapsed=44.4m eta=0.2h
+[step 407/489] reward=0.250 loss=0.427 elapsed=44.6m eta=0.1h
+[step 408/489] reward=0.250 loss=0.630 elapsed=44.7m eta=0.1h
+[step 409/489] reward=0.250 loss=1.481 elapsed=44.7m eta=0.1h
+[step 410/489] reward=0.100 loss=1.104 elapsed=44.8m eta=0.1h
+{"loss": 1.104114055633545, "pg_loss": -0.09999164938926697, "vf_loss": 6.522307634353638, "kl": -0.001820957928430289, "reward": 0.1, "step": 410}
+[step 411/489] reward=0.250 loss=0.523 elapsed=44.8m eta=0.1h
+[step 412/489] reward=0.250 loss=0.600 elapsed=45.0m eta=0.1h
+[step 413/489] reward=0.100 loss=0.861 elapsed=45.0m eta=0.1h
+[step 414/489] reward=0.250 loss=1.088 elapsed=45.1m eta=0.1h
+[step 415/489] reward=0.250 loss=0.432 elapsed=45.2m eta=0.1h
+[step 416/489] reward=0.250 loss=0.975 elapsed=45.3m eta=0.1h
+[step 417/489] reward=0.100 loss=0.706 elapsed=45.3m eta=0.1h
+[step 418/489] reward=0.250 loss=0.659 elapsed=45.4m eta=0.1h
+[step 419/489] reward=0.100 loss=0.740 elapsed=45.5m eta=0.1h
+[step 420/489] reward=0.250 loss=0.511 elapsed=45.6m eta=0.1h
+{"loss": 0.5112768411636353, "pg_loss": -0.25002244859933853, "vf_loss": 5.0588295459747314, "kl": -0.002221032395027578, "reward": 0.25, "step": 420}
+[step 421/489] reward=0.250 loss=0.661 elapsed=45.7m eta=0.1h
+[step 422/489] reward=0.250 loss=1.126 elapsed=45.8m eta=0.1h
+[step 423/489] reward=0.100 loss=3.549 elapsed=45.9m eta=0.1h
+[step 424/489] reward=0.250 loss=0.478 elapsed=46.0m eta=0.1h
+[step 425/489] reward=0.250 loss=0.745 elapsed=46.1m eta=0.1h
+[step 426/489] reward=0.100 loss=0.563 elapsed=46.4m eta=0.1h
+[step 427/489] reward=0.250 loss=0.280 elapsed=46.5m eta=0.1h
+[step 428/489] reward=0.100 loss=0.924 elapsed=46.5m eta=0.1h
+[step 429/489] reward=0.250 loss=2.215 elapsed=46.6m eta=0.1h
+[step 430/489] reward=0.250 loss=0.604 elapsed=46.7m eta=0.1h
+{"loss": 0.6040950417518616, "pg_loss": -0.24994297325611115, "vf_loss": 5.521521806716919, "kl": -0.001617208356037736, "reward": 0.25, "step": 430}
+[step 431/489] reward=0.100 loss=0.750 elapsed=46.8m eta=0.1h
+[step 432/489] reward=0.250 loss=0.682 elapsed=46.9m eta=0.1h
+[step 433/489] reward=0.250 loss=0.465 elapsed=46.9m eta=0.1h
+[step 434/489] reward=0.250 loss=0.575 elapsed=47.0m eta=0.1h
+[step 435/489] reward=0.250 loss=0.797 elapsed=47.2m eta=0.1h
+[step 436/489] reward=0.250 loss=0.517 elapsed=47.3m eta=0.1h
+[step 437/489] reward=0.250 loss=0.856 elapsed=47.4m eta=0.1h
+[step 438/489] reward=0.250 loss=0.807 elapsed=47.5m eta=0.1h
+[step 439/489] reward=0.250 loss=0.405 elapsed=47.5m eta=0.1h
+[step 440/489] reward=0.250 loss=0.610 elapsed=47.6m eta=0.1h
+{"loss": 0.610410749912262, "pg_loss": -0.25007541477680206, "vf_loss": 5.552962064743042, "kl": -0.00015412330685649067, "reward": 0.25, "step": 440}
+[step 441/489] reward=0.250 loss=0.836 elapsed=47.7m eta=0.1h
+[step 442/489] reward=0.250 loss=0.432 elapsed=47.8m eta=0.1h
+[step 443/489] reward=0.250 loss=0.738 elapsed=47.9m eta=0.1h
+[step 444/489] reward=0.250 loss=0.497 elapsed=48.1m eta=0.1h
+[step 445/489] reward=0.250 loss=0.572 elapsed=48.2m eta=0.1h
+[step 446/489] reward=0.250 loss=0.602 elapsed=48.3m eta=0.1h
+[step 447/489] reward=0.250 loss=0.667 elapsed=48.3m eta=0.1h
+[step 448/489] reward=0.250 loss=0.484 elapsed=48.4m eta=0.1h
+[step 449/489] reward=0.250 loss=0.406 elapsed=48.5m eta=0.1h
+[step 450/489] reward=0.100 loss=1.010 elapsed=48.6m eta=0.1h
+{"loss": 1.0097167491912842, "pg_loss": -0.10001406446099281, "vf_loss": 6.051895380020142, "kl": -0.003170911339111626, "reward": 0.1, "step": 450}
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-450
+[step 451/489] reward=0.250 loss=0.693 elapsed=48.7m eta=0.1h
+[step 452/489] reward=0.250 loss=0.438 elapsed=48.7m eta=0.1h
+[step 453/489] reward=0.250 loss=1.122 elapsed=48.9m eta=0.1h
+[step 454/489] reward=0.250 loss=1.232 elapsed=48.9m eta=0.1h
+[step 455/489] reward=0.250 loss=0.865 elapsed=49.0m eta=0.1h
+[step 456/489] reward=0.250 loss=1.024 elapsed=49.2m eta=0.1h
+[step 457/489] reward=0.250 loss=0.722 elapsed=49.2m eta=0.1h
+[step 458/489] reward=0.250 loss=0.693 elapsed=49.3m eta=0.1h
+[step 459/489] reward=0.250 loss=0.573 elapsed=49.4m eta=0.1h
+[step 460/489] reward=0.100 loss=0.735 elapsed=49.5m eta=0.1h
+{"loss": 0.7347930669784546, "pg_loss": -0.09996451064944267, "vf_loss": 4.6775963306427, "kl": -0.003986082738265395, "reward": 0.1, "step": 460}
+[step 461/489] reward=0.250 loss=0.580 elapsed=49.5m eta=0.1h
+[step 462/489] reward=0.250 loss=0.246 elapsed=49.7m eta=0.0h
+[step 463/489] reward=0.250 loss=1.952 elapsed=49.8m eta=0.0h
+[step 464/489] reward=0.250 loss=0.805 elapsed=49.9m eta=0.0h
+[step 465/489] reward=0.250 loss=1.046 elapsed=50.1m eta=0.0h
+[step 466/489] reward=0.250 loss=0.720 elapsed=50.2m eta=0.0h
+[step 467/489] reward=0.100 loss=1.253 elapsed=50.3m eta=0.0h
+[step 468/489] reward=0.250 loss=0.785 elapsed=50.3m eta=0.0h
+[step 469/489] reward=0.250 loss=0.781 elapsed=50.3m eta=0.0h
+[step 470/489] reward=0.100 loss=1.149 elapsed=50.4m eta=0.0h
+{"loss": 1.1488802433013916, "pg_loss": -0.09999251365661621, "vf_loss": 6.744177341461182, "kl": 0.0001489718761149561, "reward": 0.1, "step": 470}
+[step 471/489] reward=0.250 loss=1.109 elapsed=50.5m eta=0.0h
+[step 472/489] reward=0.250 loss=0.589 elapsed=50.7m eta=0.0h
+[step 473/489] reward=0.250 loss=0.515 elapsed=50.7m eta=0.0h
+[step 474/489] reward=0.250 loss=1.184 elapsed=51.0m eta=0.0h
+[step 475/489] reward=0.250 loss=0.797 elapsed=51.0m eta=0.0h
+[step 476/489] reward=0.100 loss=1.300 elapsed=51.0m eta=0.0h
+[step 477/489] reward=0.100 loss=1.254 elapsed=51.1m eta=0.0h
+[step 478/489] reward=0.100 loss=0.649 elapsed=51.2m eta=0.0h
+[step 479/489] reward=0.250 loss=1.323 elapsed=51.3m eta=0.0h
+[step 480/489] reward=0.250 loss=0.583 elapsed=51.5m eta=0.0h
+{"loss": 0.582656741142273, "pg_loss": -0.24997346103191376, "vf_loss": 5.413075923919678, "kl": -5.767926177213667e-05, "reward": 0.25, "step": 480}
+[step 481/489] reward=0.250 loss=0.469 elapsed=51.6m eta=0.0h
+[step 482/489] reward=0.100 loss=1.003 elapsed=51.7m eta=0.0h
+[step 483/489] reward=0.250 loss=0.486 elapsed=51.7m eta=0.0h
+[step 484/489] reward=0.100 loss=1.000 elapsed=51.8m eta=0.0h
+[step 485/489] reward=0.250 loss=0.970 elapsed=51.8m eta=0.0h
+[step 486/489] reward=0.250 loss=0.341 elapsed=51.9m eta=0.0h
+[step 487/489] reward=0.250 loss=0.611 elapsed=52.0m eta=0.0h
+[step 488/489] reward=0.250 loss=0.928 elapsed=52.1m eta=0.0h
+[step 489/489] reward=0.100 loss=1.032 elapsed=52.1m eta=0.0h
+Saved checkpoint to rl/outputs/train_lora_ppo_v2/checkpoint-489
+Published latest adapter to rl/outputs/train_lora_ppo_v2
+{
+  "steps": 489,
+  "elapsed_sec": 3128.81,
+  "avg_reward": 0.2174,
+  "output_dir": "rl/outputs/train_lora_ppo_v2"
+}

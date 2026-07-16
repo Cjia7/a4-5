@@ -1,0 +1,2 @@
+timestamp,index,memory_used_MiB,memory_total_MiB,memory_free_MiB,gpu_util_pct,temperature_c
+2026-07-06 19:34:28,0, 0, 23552, 23552, 0, 41

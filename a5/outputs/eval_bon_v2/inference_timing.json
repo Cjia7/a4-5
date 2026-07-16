@@ -1,0 +1,57 @@
+{
+  "method": "best_of_n",
+  "num_tasks": 257,
+  "num_samples_per_task": 8,
+  "skipped_generation": false,
+  "model_load_seconds": 8.371,
+  "generation": {
+    "seconds": 3957.728,
+    "num_generations": 2056,
+    "seconds_per_generation": 1.925
+  },
+  "scoring_seconds": 781.018,
+  "num_scored_candidates": 2056,
+  "seconds_per_scored_candidate": 0.38,
+  "rerank_seconds": 0.006,
+  "aggregation_seconds": 0.006,
+  "sample_execution_seconds": 781.018,
+  "tokenizer_attach_seconds": 0.0,
+  "greedy_generation": {
+    "seconds": 0.0,
+    "num_generations": 0,
+    "seconds_per_generation": 0.0
+  },
+  "greedy_scoring_seconds": 0.0,
+  "core_inference_seconds": 4738.752,
+  "total_seconds": 4754.964,
+  "seconds_per_task": 18.502,
+  "wall_clock_seconds": 4754.964,
+  "phases": {
+    "model_load": {
+      "seconds": 8.371,
+      "num_items": 1,
+      "seconds_per_item": 8.371
+    },
+    "generation": {
+      "seconds": 3957.728,
+      "num_items": 2056,
+      "seconds_per_item": 1.925
+    },
+    "scoring": {
+      "seconds": 781.018,
+      "num_items": 2056,
+      "seconds_per_item": 0.38
+    },
+    "rerank": {
+      "seconds": 0.006,
+      "num_items": 257,
+      "seconds_per_item": 0.0
+    },
+    "tokenizer_attach": {
+      "seconds": 0.0,
+      "num_items": 1,
+      "seconds_per_item": 0.0
+    }
+  },
+  "note": "generation.seconds counts only model.generate() calls. scoring_seconds covers verifier/test execution over all candidates. total_seconds = model_load + generation + scoring + rerank (+ greedy if enabled)."
+}

@@ -1,0 +1,44 @@
+# Legacy custom-trainer config (rl/archive/train_grpo.py).
+# Prefer LLaMA-Factory GRPO: rl/configs/train_lora_grpo_lf.yaml
+#   METHOD=grpo GPU_ID=0 bash rl/scripts/train.sh
+
+### model
+model_path: ./sft/outputs_cgh/qwen15_sft_with_signature
+
+### method
+stage: grpo
+reward_url: http://127.0.0.1:8765/v1/reward
+num_generations: 4
+grpo_epochs: 2
+kl_coef: 0.04
+cliprange: 0.2
+advantage_eps: 1.0e-8
+
+### dataset
+data_path: ./rl/data/code_rl_train.json
+cutoff_len: 1024
+
+### output
+output_dir: ./rl/outputs/train_lora_grpo_full
+logging_steps: 10
+save_steps: 163
+save_total_limit: null
+
+### train
+batch_size: 1
+learning_rate: 5.0e-6
+num_train_epochs: 10.0
+max_steps: 0
+seed: 42
+
+### generate
+do_sample: true
+temperature: 0.8
+top_p: 0.9
+max_new_tokens: 512
+
+### lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target: q_proj,v_proj

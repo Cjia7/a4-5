@@ -1,0 +1,21 @@
+{
+  "benchmark": "MBPP",
+  "config": "sanitized",
+  "split": "test",
+  "model_path": "rl/outputs/train_lora_ppo_full/checkpoint-1304",
+  "predictions": "rl/outputs/eval_lora_ppo_full/checkpoint_1304/mbpp_generations.jsonl",
+  "num_tasks": 257,
+  "pass_at_1": 0.1245136186770428,
+  "syntax_pass_rate": 0.8326848249027238,
+  "avg_test_pass_rate": 0.1713917525773196,
+  "passed_tasks": 32,
+  "total_tests": 776,
+  "passed_tests": 133,
+  "prompt": {
+    "source": "Google Research MBPP README",
+    "template": "You are an expert Python programmer, and here is your task: {prompt} Your code should pass these tests:\n\n{tests}\n[BEGIN]\n{code}\n[DONE]",
+    "mode": "zero_shot",
+    "example_task_ids": []
+  },
+  "execution_note": "Generated Python is executed in a temporary subprocess with timeout and basic resource limits."
+}

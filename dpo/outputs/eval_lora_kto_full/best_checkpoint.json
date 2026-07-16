@@ -1,0 +1,20 @@
+{
+  "run_name": "train_lora_kto_full",
+  "metric": "pass_at_1",
+  "best_checkpoint": "dpo/outputs/train_lora_kto_full/checkpoint-400",
+  "best_name": "checkpoint_400",
+  "best_score": 0.11284046692607004,
+  "train_output_dir": "dpo/outputs/train_lora_kto_full",
+  "eval_root": "dpo/outputs/eval_lora_kto_full",
+  "best_metrics": {
+    "name": "checkpoint_400",
+    "model_path": "dpo/outputs/train_lora_kto_full/checkpoint-400",
+    "pass_at_1": 0.11284046692607004,
+    "syntax_pass_rate": 0.867704280155642,
+    "avg_test_pass_rate": 0.14175257731958762,
+    "passed_tasks": 29,
+    "num_tasks": 257,
+    "status": "ok",
+    "kept": 1
+  }
+}
