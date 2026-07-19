@@ -1,5 +1,5 @@
-### model
-model_name_or_path: ./sft/outputs_cgh/qwen15_sft_with_signature
+﻿### model
+model_name_or_path: ./models/qwen15_sft_with_signature
 trust_remote_code: true
 ### method
 stage: dpo
@@ -7,7 +7,7 @@ do_train: true
 finetuning_type: lora
 pref_beta: 0.1
 pref_loss: hinge
-ref_model: ./sft/outputs_cgh/qwen15_sft_with_signature
+ref_model: ./models/qwen15_sft_with_signature
 ref_model_quantization_bit: 4  # 参考模型也 4-bit，进一步省显存
 
 ### dataset

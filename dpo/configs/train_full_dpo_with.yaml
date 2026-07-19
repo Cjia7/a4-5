@@ -1,5 +1,5 @@
-### model
-model_name_or_path: ./sft/outputs_cgh/qwen15_sft_with_signature
+﻿### model
+model_name_or_path: ./models/qwen15_sft_with_signature
 trust_remote_code: true
 
 ### method
@@ -8,7 +8,7 @@ do_train: true
 finetuning_type: full
 pref_beta: 0.1
 pref_loss: sigmoid
-ref_model: ./sft/outputs_cgh/qwen15_sft_with_signature
+ref_model: ./models/qwen15_sft_with_signature
 
 ### dataset
 dataset_dir: ./dpo/data

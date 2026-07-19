@@ -1,6 +1,0 @@
-{
-  "steps": 1630,
-  "elapsed_sec": 9355.07,
-  "avg_reward": 0.3777,
-  "output_dir": "rl/outputs/train_lora_ppo_full"
-}

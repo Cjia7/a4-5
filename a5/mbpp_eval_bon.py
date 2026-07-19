@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -70,7 +71,12 @@ from mbpp_eval_sc import (
 
 
 # 默认评测 SFT 全量微调后的 Qwen1.5 代码模型；输出写到 a5/outputs/eval_bon
-DEFAULT_MODEL_PATH = ASSIGNMENT_ROOT / "sft" / "outputs" / "qwen15_code_full_sft"
+DEFAULT_MODEL_PATH = Path(
+    os.environ.get(
+        "MODEL_PATH",
+        str(ASSIGNMENT_ROOT / "models" / "qwen15_sft_with_signature"),
+    )
+)
 DEFAULT_OUTPUT_DIR = A5_ROOT / "outputs" / "eval_bon"
 
 

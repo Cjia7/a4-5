@@ -1,5 +1,5 @@
-### model
-model_name_or_path: ./sft/outputs_cgh/qwen15_sft_with_signature
+﻿### model
+model_name_or_path: ./models/qwen15_sft_with_signature
 trust_remote_code: true
 ### method
 stage: dpo

@@ -22,9 +22,23 @@ from typing import Any
 
 
 ASSIGNMENT_ROOT = Path(__file__).resolve().parents[2]
-WORK_ROOT = ASSIGNMENT_ROOT.parent
-DEFAULT_MBPP_DIR = WORK_ROOT / "mbpp"
-DEFAULT_MODEL_PATH = ASSIGNMENT_ROOT / "dpo" / "outputs" / "qwen15_code_full_dpo"
+# Prefer env; else look under repo then sibling of repo (team layout).
+DEFAULT_MBPP_DIR = Path(
+    os.environ.get(
+        "MBPP_DIR",
+        str(
+            ASSIGNMENT_ROOT / "mbpp"
+            if (ASSIGNMENT_ROOT / "mbpp").exists()
+            else ASSIGNMENT_ROOT.parent / "mbpp"
+        ),
+    )
+)
+DEFAULT_MODEL_PATH = Path(
+    os.environ.get(
+        "MODEL_PATH",
+        str(ASSIGNMENT_ROOT / "models" / "qwen15_sft_with_signature"),
+    )
+)
 DEFAULT_OUTPUT_DIR = ASSIGNMENT_ROOT / "dpo" / "outputs" / "mbpp_eval_dpo"
 
 OFFICIAL_PROMPT_TEMPLATE = (

@@ -21,13 +21,12 @@ export WANDB_DISABLED="${WANDB_DISABLED:-true}"
 
 cd "${PROJECT_ROOT}"
 
-# output- /root/siton-tmp/assignment_A/sft_cgh_dataop3/outputs/eval_sft_dataop3
 "${PYTHON_BIN}" dpo/scripts/mbpp_eval_dpo.py \
   --config "${MBPP_CONFIG:-sanitized}" \
   --split "${MBPP_SPLIT:-test}" \
   --prompt_mode "${PROMPT_MODE:-zero_shot}" \
-  --model_path "${DPO_MODEL_PATH:-/root/siton-tmp/assignment_A/dpo/outputs/train_full_dpo}" \
-  --output_dir "${OUTPUT_DIR:-/root/siton-tmp/assignment_A/dpo/outputs/with/eval_full_dpo}" \
+  --model_path "${DPO_MODEL_PATH:-${MODEL_PATH:-./models/qwen15_sft_with_signature}}" \
+  --output_dir "${OUTPUT_DIR:-./dpo/outputs/mbpp_eval}" \
   --batch_size "${BATCH_SIZE:-8}" \
   --max_new_tokens "${MAX_NEW_TOKENS:-512}" \
   "$@"

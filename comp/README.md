@@ -1,35 +1,39 @@
-# Experiment Dashboard — 远程打开（同 codegen_cgh）
+# comp/ — 实验对比 Dashboard
 
-## 方法（SSH 隧道）
+汇总 DPO / RL / TTS 的 pass@1、训练时长、显存等对比。**本目录仅保留前端与分析脚本**，JSON / CSV / 图表需本地生成。
 
-### 1. 远程机器
+## 启动 Dashboard
 
 ```bash
-cd /root/siton-tmp/assignment_A
-bash comp/serve.sh
+cd CJQ/comp
+python -m http.server 8082
+# 浏览器打开 http://localhost:8082/
 ```
 
-默认监听 **8082**（8080 给 codegen，8081 给 sft_cgh2）。
+## 生成对比数据
 
-### 2. 本机 PowerShell
+完成训练与 MBPP 评测后（产物在 `dpo/outputs/`、`rl/outputs/`、`a5/outputs/`，不入库），运行：
 
-```powershell
-ssh -N -L 8083:localhost:8082 root@ubuntu-root
+```bash
+# 全模型对比 → comp/all/all/comparison_data.json
+python comp/all/all/analyze_all_models.py
+
+# Full vs LoRA
+python comp/full_vs_lora/analyze.py
+
+# SimPO / ORPO vs DPO
+python comp/simpo_orpo_vs_dpo/analyze_simpo_orpo_vs_dpo.py
 ```
 
-含义：本机 `8083` → 远程 `8082`。
+生成 JSON / Markdown / PNG 后刷新 Dashboard 即可查看。
 
-### 3. 浏览器
+## 目录说明
 
-```
-http://localhost:8083/comp/
-```
+| 路径 | 内容 |
+|------|------|
+| `index.html`, `app.js`, `styles.css` | 对比页前端 |
+| `all/all/analyze_all_models.py` | 汇总 Base / DPO / RL |
+| `full_vs_lora/analyze.py` | Full vs LoRA 分析 |
+| `simpo_orpo_vs_dpo/analyze_simpo_orpo_vs_dpo.py` | SimPO / ORPO 分析 |
 
-## 与 codegen 对照
-
-| 项目 | 远程启动 | PowerShell 隧道 | 浏览器 |
-|------|----------|-----------------|--------|
-| codegen | `GPU_ID=0 bash codegen_cgh/scripts/serve.sh` | `ssh -N -L 8082:localhost:8080 root@ubuntu-root` | `http://localhost:8082/codegen_cgh/frontend/` |
-| comp | `bash comp/serve.sh` | `ssh -N -L 8083:localhost:8082 root@ubuntu-root` | `http://localhost:8083/comp/` |
-
-两个可以同时开：本地用 **8082** 看 codegen，用 **8083** 看 comp。
+实验报告用静态图可放在 `docs/figures/`（同样不入库，见根 README）。

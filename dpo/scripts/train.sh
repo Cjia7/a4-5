@@ -14,8 +14,8 @@ CONFIG_BASENAME=$(basename "${CONFIG}")
 CONFIG_NAME="${CONFIG_BASENAME%.*}"
 
 # Setup output directories
-LOG_DIR="/root/siton-tmp/assignment_A/dpo/log"
-GPU_DIR="/root/siton-tmp/assignment_A/dpo/gpu"
+LOG_DIR="${LOG_DIR:-${DPO_DIR}/log}"
+GPU_DIR="${GPU_DIR:-${DPO_DIR}/gpu}"
 mkdir -p "${GPU_DIR}" "${LOG_DIR}"
 
 GPU_LOG="${GPU_DIR}/${CONFIG_NAME}.csv"

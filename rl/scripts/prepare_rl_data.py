@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
 from pathlib import Path
@@ -12,7 +13,16 @@ from typing import Any
 
 
 ASSIGNMENT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MBPP_DIR = ASSIGNMENT_ROOT.parent / "mbpp"
+DEFAULT_MBPP_DIR = Path(
+    os.environ.get(
+        "MBPP_DIR",
+        str(
+            ASSIGNMENT_ROOT / "mbpp"
+            if (ASSIGNMENT_ROOT / "mbpp").exists()
+            else ASSIGNMENT_ROOT.parent / "mbpp"
+        ),
+    )
+)
 DEFAULT_OUTPUT_DIR = ASSIGNMENT_ROOT / "rl" / "data"
 
 OFFICIAL_PROMPT_TEMPLATE = (

@@ -36,7 +36,7 @@ from typing import Any
 # ---------------------------------------------------------------------------
 # 路径与文件名常量
 # ---------------------------------------------------------------------------
-# 本脚本位于 dpo/scripts/，向上两级到仓库根目录 assignment_A/
+# 本脚本位于 dpo/scripts/，向上两级到仓库根目录 CJQ/
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DPO_INPUT = PROJECT_ROOT / "dpo" / "data" / "code_dpo_train.json"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "dpo" / "data"

@@ -1,2 +1,0 @@
-{"name": "checkpoint_400", "model_path": "dpo/outputs/train_lora_orpo_full/checkpoint-400", "pass_at_1": 0.13618677042801555, "syntax_pass_rate": 0.8132295719844358, "avg_test_pass_rate": 0.14690721649484537, "passed_tasks": 35, "num_tasks": 257, "status": "ok", "kept": 1}
-{"name": "checkpoint_800", "model_path": "dpo/outputs/train_lora_orpo_full/checkpoint-800", "pass_at_1": 0.1245136186770428, "syntax_pass_rate": 0.8326848249027238, "avg_test_pass_rate": 0.13402061855670103, "passed_tasks": 32, "num_tasks": 257, "status": "ok", "kept": 0}

@@ -1,5 +1,5 @@
-### model
-model_path: ./sft/outputs_cgh/qwen15_sft_with_signature
+﻿### model
+model_path: ./models/qwen15_sft_with_signature
 
 ### method
 stage: ppo

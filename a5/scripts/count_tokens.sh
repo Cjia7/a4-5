@@ -17,7 +17,7 @@ cd "${PROJECT_ROOT}"
 "${PYTHON_BIN}" a5/count_tokens.py \
   --method "${METHOD:-sc}" \
   --samples_path "${SAMPLES_PATH:-a5/outputs/eval_sc/mbpp_samples.jsonl}" \
-  --model_path "${MODEL_PATH:-sft/outputs/qwen15_code_full_sft}" \
+  --model_path "${MODEL_PATH:-models/qwen15_sft_with_signature}" \
   --output_path "${OUTPUT_PATH:-a5/outputs/eval_sc/token_cost.json}" \
   --input_price_per_1m "${INPUT_PRICE_PER_1M:-0}" \
   --output_price_per_1m "${OUTPUT_PRICE_PER_1M:-0}" \

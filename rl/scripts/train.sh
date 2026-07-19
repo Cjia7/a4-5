@@ -179,7 +179,7 @@ if [[ "${METHOD_BACKEND}" == "llamafactory" ]]; then
   export FORCE_TORCHRUN="${FORCE_TORCHRUN:-1}"
   "${PYTHON_BIN}" -m llamafactory.cli train "${RUNTIME_CONFIG}" "$@" 2>&1 | tee "${TRAIN_LOG}"
 elif [[ "${METHOD_BACKEND}" == "custom_ppo" ]]; then
-  TRAINER_SCRIPT="${PROJECT_ROOT}/rl/archive/train_ppo.py"
+  TRAINER_SCRIPT="${PROJECT_ROOT}/rl/scripts/train_ppo.py"
   if [[ ! -f "${TRAINER_SCRIPT}" ]]; then
     echo "Missing custom PPO trainer: ${TRAINER_SCRIPT}" >&2
     exit 1

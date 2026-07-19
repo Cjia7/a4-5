@@ -1,2 +1,0 @@
-{"name": "checkpoint_400", "model_path": "dpo/outputs/train_lora_kto_full/checkpoint-400", "pass_at_1": 0.11284046692607004, "syntax_pass_rate": 0.867704280155642, "avg_test_pass_rate": 0.14175257731958762, "passed_tasks": 29, "num_tasks": 257, "status": "ok", "kept": 1}
-{"name": "checkpoint_800", "model_path": "dpo/outputs/train_lora_kto_full/checkpoint-800", "pass_at_1": 0.11284046692607004, "syntax_pass_rate": 0.8482490272373541, "avg_test_pass_rate": 0.14561855670103094, "passed_tasks": 29, "num_tasks": 257, "status": "ok", "kept": 0}

@@ -1,9 +1,0 @@
-{
-  "start_step": 489,
-  "steps": 978,
-  "additional_steps": 489,
-  "elapsed_sec": 2429.23,
-  "avg_reward": 0.2194,
-  "resume_from_checkpoint": "rl/outputs/train_lora_ppo_v2/checkpoint-489",
-  "output_dir": "rl/outputs/train_lora_ppo_v2"
-}

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 
-# 项目根目录（assignment_A），保证能 import rl.reward.code_reward
+# 项目根目录（CJQ），保证能 import rl.reward.code_reward
 ASSIGNMENT_ROOT = Path(__file__).resolve().parents[2]
 if str(ASSIGNMENT_ROOT) not in sys.path:
     sys.path.insert(0, str(ASSIGNMENT_ROOT))

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -60,7 +61,12 @@ from mbpp_eval_dpo import (  # noqa: E402
 from mbpp_eval_sc import load_tokenizer, resolve_model_path  # noqa: E402
 
 
-DEFAULT_MODEL_PATH = ASSIGNMENT_ROOT / "sft" / "outputs" / "qwen15_code_full_sft"
+DEFAULT_MODEL_PATH = Path(
+    os.environ.get(
+        "MODEL_PATH",
+        str(ASSIGNMENT_ROOT / "models" / "qwen15_sft_with_signature"),
+    )
+)
 DEFAULT_OUTPUT_DIR = A5_ROOT / "outputs" / "eval_reflexion"
 
 

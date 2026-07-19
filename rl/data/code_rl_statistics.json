@@ -1,8 +1,0 @@
-{
-  "num_samples": 163,
-  "splits": "train,validation",
-  "config": "sanitized",
-  "mbpp_dir": "/root/siton-tmp/mbpp",
-  "train_file": "/root/siton-tmp/assignment_A/rl/data/code_rl_train.json",
-  "meta_file": "/root/siton-tmp/assignment_A/rl/data/code_rl_meta.json"
-}
